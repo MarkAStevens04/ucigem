@@ -18,17 +18,17 @@ export default function Privacy() {
 						want to lead. Team directors use it to email you about joining and to show faculty and sponsors that
 						students want this team. We never sell it or share it outside the team.
 					</p>
-					<h2>How people find us</h2>
+					<h2>Cookies</h2>
 					<p>
-						A cookie gives your browser a random ID, and we log which pages it visits and which of our links or QR
-						codes brought it here. That tells us which presentations, posts and flyers work. If you join the
-						interest list, that history is linked to your sign-up.
+						We use cookies to see which of our outreach methods bring people to the team. That tells us which
+						presentations, posts, flyers and other initiatives work best. If you join the interest list, this is
+						linked to your sign-up.
 					</p>
-					<h2>Session recording</h2>
+					<h2>Continuous improvement</h2>
 					<p>
-						We use Fullstory to record how people move through the site (clicks, scrolling, pages) so we can find
-						what's confusing and fix it. If you join the interest list, your recordings are labeled with your name
-						and email.
+						We use Fullstory to watch how people use the site, so we can make sure pages are seamless and clear.
+						Activity on the site is linked to actions like joining the interest list, including your name and
+						email if you join.
 					</p>
 					<h2>Questions or deletion</h2>
 					<p>

@@ -96,8 +96,7 @@ export function Layout({ children }: { children: ReactNode }) {
 				</div>
 				<p className="wrap site-footer__legal">
 					UC Irvine iGEM is a student team and is not an official publication of the University of California, Irvine or
-					the iGEM Foundation. We use a cookie and Fullstory session recording to see how people use this site and
-					improve it. <Link to="/privacy">Privacy</Link>
+					the iGEM Foundation. This site uses cookies. <Link to="/privacy">Privacy</Link>.
 				</p>
 			</footer>
 		</>
