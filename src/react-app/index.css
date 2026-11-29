@@ -978,6 +978,15 @@ img {
 	padding: 0;
 	margin: 1.25rem 0 0;
 }
+.field--referral {
+	margin-top: 1.25rem;
+	max-width: 24rem;
+}
+.field--referral em {
+	font-style: normal;
+	font-weight: 400;
+	color: var(--ink-soft);
+}
 .field--choices legend {
 	margin-bottom: 0.5rem;
 }

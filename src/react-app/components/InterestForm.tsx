@@ -52,6 +52,7 @@ export function InterestForm({ id = "interest" }: { id?: string }) {
 			major: String(fd.get("major") ?? "").trim(),
 			divisions: fd.getAll("divisions").map(String),
 			lead: fd.get("lead") === "on",
+			referredBy: String(fd.get("referredBy") ?? "").trim(),
 			company: String(fd.get("company") ?? ""),
 		};
 		if (requireUci && !/@uci\.edu$/i.test(body.email)) {
@@ -143,6 +144,12 @@ export function InterestForm({ id = "interest" }: { id?: string }) {
 			<label className="choice choice--lead">
 				<input type="checkbox" name="lead" />
 				<span>I might want to lead (Co-President or Division Lead)</span>
+			</label>
+			<label className="field field--referral">
+				<span>
+					Did someone on the team tell you about us? <em>Optional</em>
+				</span>
+				<input name="referredBy" maxLength={80} placeholder="Their name" autoComplete="off" />
 			</label>
 			{/* Honeypot: hidden from people, filled in by bots. */}
 			<label className="visually-hidden" aria-hidden="true">

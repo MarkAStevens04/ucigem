@@ -38,6 +38,7 @@ app.post("/api/interest", async (c) => {
 		? body.divisions.filter((d): d is string => typeof d === "string" && DIVISIONS.has(d))
 		: [];
 	const lead = body.lead === true ? 1 : 0;
+	const referredBy = clean(body.referredBy, 80) || null;
 
 	if (!name) return c.json({ error: "Add your name." }, 400);
 	if (!EMAIL.test(email)) return c.json({ error: "That email address doesn't look right." }, 400);
@@ -51,15 +52,16 @@ app.post("/api/interest", async (c) => {
 
 	const existing = await c.env.DB.prepare("SELECT 1 FROM interest WHERE email = ?").bind(email).first();
 	await c.env.DB.prepare(
-		`INSERT INTO interest (email, name, year, major, divisions, wants_lead, visitor_id)
-		 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+		`INSERT INTO interest (email, name, year, major, divisions, wants_lead, visitor_id, referred_by)
+		 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
 		 ON CONFLICT(email) DO UPDATE SET
 		   name = excluded.name, year = excluded.year, major = excluded.major,
 		   divisions = excluded.divisions, wants_lead = excluded.wants_lead,
 		   visitor_id = COALESCE(interest.visitor_id, excluded.visitor_id),
+		   referred_by = COALESCE(excluded.referred_by, interest.referred_by),
 		   updated_at = datetime('now')`,
 	)
-		.bind(email, name, year, major, divisions.join(","), lead, v.id)
+		.bind(email, name, year, major, divisions.join(","), lead, v.id, referredBy)
 		.run();
 
 	if (v.setCookie) c.header("Set-Cookie", v.setCookie);

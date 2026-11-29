@@ -55,7 +55,7 @@ export type Campaign = {
 	archived_at: string | null;
 };
 
-export type CampaignSummary = Campaign & { visitors: number; signups: number; clicks: number; bot_clicks: number };
+export type CampaignSummary = Campaign & { visitors: number; signups: number; referred: number; clicks: number; bot_clicks: number };
 
 export type Signup = { name: string; email: string; signed_up_at: string; first_visit_at: string; days_later: number };
 
@@ -69,6 +69,7 @@ export type CampaignDetail = {
 		signups: Signup[];
 		overlapping: { code: string; name: string; starts_at: string }[];
 	};
+	referred: { name: string; email: string; signed_up_at: string; referred_by: string }[];
 	clicks: {
 		total: number;
 		bots: number;
@@ -85,6 +86,8 @@ export type InterestRow = {
 	divisions: string;
 	wants_lead: number;
 	created_at: string;
+	referred_by: string | null;
+	referral_match: string | null;
 	first_touch: string | null;
 	touches: string[];
 	likely: string[];

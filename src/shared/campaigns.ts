@@ -65,4 +65,18 @@ export function campaignUrl(origin: string, c: CampaignFields) {
 	return url.toString();
 }
 
+/**
+ * Does a typed referral ("Mark", "mark stevens") point at this campaign's person?
+ * Matches the campaign's source or presenter, by full name or first name.
+ * Only one-on-one campaigns get referral credit (see REFERRAL_MEDIUM).
+ */
+export const REFERRAL_MEDIUM = "one-on-one";
+export function referralMatches(referredBy: string | null | undefined, c: { source: string; presenter: string | null; medium: string }) {
+	if (c.medium !== REFERRAL_MEDIUM) return false;
+	const r = slugify(referredBy ?? "");
+	if (!r) return false;
+	const first = r.split("-")[0];
+	return [c.source, slugify(c.presenter ?? "")].some((k) => k && (k === r || k.split("-")[0] === first));
+}
+
 export const shortUrl = (origin: string, code: string) => `${origin.replace(/\/$/, "")}/c/${code}`;

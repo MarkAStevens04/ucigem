@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { campaignUrl, MEDIUMS, mediumLabel, shortUrl, slugify } from "../../shared/campaigns";
+import { campaignUrl, MEDIUMS, mediumLabel, REFERRAL_MEDIUM, shortUrl, slugify } from "../../shared/campaigns";
 import { Link, navigate } from "../router";
 import {
 	api,
@@ -159,10 +159,19 @@ function Detail({ code, onChange }: { code: string; onChange: () => void }) {
 	}
 
 	const likely = d.likely;
-	const allSignups: (Signup & { kind: string })[] = [
-		...d.confirmed.signups.map((s) => ({ ...s, kind: "Confirmed" })),
+	const isOneOnOne = c.medium === REFERRAL_MEDIUM;
+	type Row = Omit<Signup, "first_visit_at" | "days_later"> & Partial<Signup> & { kind: string };
+	const allSignups: Row[] = [
+		...d.confirmed.signups.map((s) => ({ ...s, kind: "Scanned link" })),
 		...(likely?.signups ?? []).map((s) => ({ ...s, kind: "Likely" })),
 	];
+	// Someone who scanned the link and also named the referrer is one sign-up.
+	for (const r of d.referred) {
+		const same = allSignups.find((s) => s.email === r.email);
+		if (same) same.kind += ` + named "${r.referred_by}"`;
+		else allSignups.push({ ...r, kind: `Named "${r.referred_by}"` });
+	}
+	const totalSignups = new Set([...d.confirmed.signups, ...d.referred].map((s) => s.email)).size;
 
 	return (
 		<article className="camp">
@@ -234,7 +243,17 @@ function Detail({ code, onChange }: { code: string; onChange: () => void }) {
 					label="Signed up"
 					hint={`${pct(d.confirmed.signups.length, d.confirmed.visitors)} of visitors, within ${d.window_days} days`}
 				/>
-				{likely ? (
+				{isOneOnOne ? (
+					<>
+						<Stat
+							n={d.referred.length}
+							label="Named on the form"
+							hint="Answered the referral question with this person"
+							soft
+						/>
+						<Stat n={totalSignups} label="Total sign-ups" hint="Link or named, each person counted once" />
+					</>
+				) : likely ? (
 					<>
 						<Stat
 							n={likely.visitors}
@@ -286,13 +305,15 @@ function Detail({ code, onChange }: { code: string; onChange: () => void }) {
 								<td>{s.name}</td>
 								<td>{s.email}</td>
 								<td>{s.kind}</td>
-								<td>{fmtDateTime(s.first_visit_at)}</td>
+								<td>{s.first_visit_at ? fmtDateTime(s.first_visit_at) : <span className="muted">No link visit</span>}</td>
 								<td>
 									{fmtDateTime(s.signed_up_at)}
-									<span className="muted">
-										{" "}
-										({s.days_later === 0 ? "same day" : `${s.days_later} day${s.days_later === 1 ? "" : "s"} later`})
-									</span>
+									{s.days_later !== undefined && (
+										<span className="muted">
+											{" "}
+											({s.days_later === 0 ? "same day" : `${s.days_later} day${s.days_later === 1 ? "" : "s"} later`})
+										</span>
+									)}
 								</td>
 							</tr>
 						))}

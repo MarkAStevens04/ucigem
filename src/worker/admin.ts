@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { ATTRIBUTION, isMedium, slugify } from "../shared/campaigns";
+import { ATTRIBUTION, isMedium, referralMatches, slugify } from "../shared/campaigns";
 import { directorFromRequest, type AuthEnv } from "./auth";
 
 /**
@@ -84,6 +84,14 @@ async function signupsByVisitor(db: D1Database) {
 	return new Map(results.map((r) => [r.visitor_id, r]));
 }
 
+/** Sign-ups that answered "Did someone on the team tell you about us?" */
+async function referrals(db: D1Database) {
+	const { results } = await db
+		.prepare("SELECT name, email, created_at, referred_by FROM interest WHERE referred_by IS NOT NULL AND referred_by != ''")
+		.all<{ name: string; email: string; created_at: string; referred_by: string }>();
+	return results;
+}
+
 /** Untagged arrivals inside a campaign's "likely" window (first visit per visitor). */
 async function likelyFirstVisits(db: D1Database, startsAt: string) {
 	const start = ms(startsAt);
@@ -126,13 +134,14 @@ function attributedSignups(
 
 admin.get("/campaigns", async (c) => {
 	const db = c.env.DB;
-	const [{ results: campaigns }, firsts, signups, { results: clicks }] = await Promise.all([
+	const [{ results: campaigns }, firsts, signups, { results: clicks }, refs] = await Promise.all([
 		db.prepare("SELECT * FROM campaigns ORDER BY COALESCE(starts_at, created_at) DESC").all<Campaign>(),
 		taggedFirstVisits(db),
 		signupsByVisitor(db),
 		db
 			.prepare("SELECT code, COUNT(*) AS total, SUM(is_bot) AS bots FROM clicks GROUP BY code")
 			.all<{ code: string; total: number; bots: number }>(),
+		referrals(db),
 	]);
 
 	const byCode = new Map<string, { visitor_id: string; first_ts: string }[]>();
@@ -146,10 +155,14 @@ admin.get("/campaigns", async (c) => {
 	return c.json({
 		campaigns: campaigns.map((cp) => {
 			const visitors = byCode.get(cp.code) ?? [];
+			const referred = refs.filter((r) => referralMatches(r.referred_by, cp));
+			// One person who scanned the link and also named the referrer counts once.
+			const emails = new Set([...attributedSignups(visitors, signups).map((s) => s.email), ...referred.map((r) => r.email)]);
 			return {
 				...cp,
 				visitors: visitors.length,
-				signups: attributedSignups(visitors, signups).length,
+				signups: emails.size,
+				referred: referred.length,
 				clicks: clickMap.get(cp.code)?.total ?? 0,
 				bot_clicks: clickMap.get(cp.code)?.bots ?? 0,
 			};
@@ -163,7 +176,7 @@ admin.get("/campaigns/:code", async (c) => {
 	const cp = await db.prepare("SELECT * FROM campaigns WHERE code = ?").bind(code).first<Campaign>();
 	if (!cp) return c.json({ error: "No campaign with that code." }, 404);
 
-	const [firsts, signups, clickStats, { results: recentClicks }] = await Promise.all([
+	const [firsts, signups, clickStats, { results: recentClicks }, refs] = await Promise.all([
 		taggedFirstVisits(db, code),
 		signupsByVisitor(db),
 		db
@@ -176,6 +189,7 @@ admin.get("/campaigns/:code", async (c) => {
 			.prepare("SELECT ts, is_bot, method, user_agent, referrer, country FROM clicks WHERE code = ? ORDER BY ts DESC LIMIT 100")
 			.bind(code)
 			.all(),
+		referrals(db),
 	]);
 
 	const confirmedIds = new Set(firsts.map((f) => f.visitor_id));
@@ -202,6 +216,9 @@ admin.get("/campaigns/:code", async (c) => {
 		window_days: ATTRIBUTION.windowDays,
 		confirmed: { visitors: firsts.length, signups: confirmedSignups },
 		likely,
+		referred: refs
+			.filter((r) => referralMatches(r.referred_by, cp))
+			.map((r) => ({ name: r.name, email: r.email, signed_up_at: r.created_at, referred_by: r.referred_by })),
 		clicks: { ...clickStats, recent: recentClicks },
 	});
 });
@@ -314,12 +331,15 @@ type InterestRow = {
 	created_at: string;
 	updated_at: string;
 	visitor_id: string | null;
+	referred_by: string | null;
 };
 
 async function interestWithAttribution(db: D1Database) {
 	const [{ results: rows }, { results: campaigns }, { results: visits }] = await Promise.all([
 		db.prepare("SELECT * FROM interest ORDER BY created_at DESC").all<InterestRow>(),
-		db.prepare("SELECT code, name, starts_at FROM campaigns").all<{ code: string; name: string; starts_at: string | null }>(),
+		db
+			.prepare("SELECT code, name, starts_at, source, presenter, medium FROM campaigns")
+			.all<{ code: string; name: string; starts_at: string | null; source: string; presenter: string | null; medium: string }>(),
 		db
 			.prepare(
 				`SELECT visitor_id, ts, landing, utm_id, utm_source, utm_medium FROM visits
@@ -360,6 +380,7 @@ async function interestWithAttribution(db: D1Database) {
 		}
 		return {
 			...r,
+			referral_match: r.referred_by ? (campaigns.find((cp) => referralMatches(r.referred_by, cp))?.name ?? null) : null,
 			first_touch: touches[0] ?? null,
 			touches,
 			likely,
@@ -384,6 +405,8 @@ admin.get("/interest.csv", async (c) => {
 		"first_touch",
 		"touches",
 		"likely",
+		"referred_by",
+		"referral_match",
 		"visitor_id",
 	] as const;
 	const esc = (v: unknown) => `"${String(Array.isArray(v) ? v.join("; ") : (v ?? "")).replace(/"/g, '""')}"`;

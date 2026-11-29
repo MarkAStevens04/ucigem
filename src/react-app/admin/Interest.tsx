@@ -5,6 +5,10 @@ import { api, fmtDateTime, type InterestRow } from "./api";
 const divName = (slug: string) => divisions.find((d) => d.slug === slug)?.name ?? (slug === "unsure" ? "Not sure" : slug);
 
 function cameFrom(r: InterestRow) {
+	if (r.referred_by) {
+		const who = r.referral_match ?? `${r.referred_by} (no matching one-on-one campaign)`;
+		return { text: `Referred: ${who}`, extra: r.first_touch ? r.touches : [] };
+	}
 	if (r.first_touch) return { text: r.first_touch, extra: r.touches.slice(1) };
 	if (r.likely.length) return { text: `Likely: ${r.likely.join(", ")}`, extra: [] };
 	return { text: null, extra: [] };
@@ -25,11 +29,11 @@ export default function Interest() {
 		const needle = q.trim().toLowerCase();
 		if (!rows || !needle) return rows ?? [];
 		return rows.filter((r) =>
-			[r.name, r.email, r.major, r.year, r.divisions, r.first_touch ?? "", ...r.likely].join(" ").toLowerCase().includes(needle),
+			[r.name, r.email, r.major, r.year, r.divisions, r.first_touch ?? "", r.referred_by ?? "", ...r.likely].join(" ").toLowerCase().includes(needle),
 		);
 	}, [rows, q]);
 
-	const tracked = rows?.filter((r) => r.first_touch || r.likely.length).length ?? 0;
+	const tracked = rows?.filter((r) => r.first_touch || r.likely.length || r.referral_match).length ?? 0;
 
 	return (
 		<div className="interest-admin">
