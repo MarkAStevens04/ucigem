@@ -1,0 +1,69 @@
+/**
+ * SITE CONFIG — the one file to edit for contact details, dates, links and brand.
+ *
+ * Everything here is plain data. Change a value, save, and redeploy (`npm run deploy`).
+ * Set a link to `null` and the site shows a tasteful "coming soon" instead of a broken link.
+ */
+
+export const site = {
+	name: "UC Irvine iGEM",
+	shortName: "UCI iGEM",
+	season: 2027,
+	/** Public address. Campaign short links and QR codes use this. */
+	url: "https://ucigem.com",
+	/** One sentence used in page descriptions and link previews. */
+	description:
+		"UC Irvine's first iGEM team: undergraduates engineering enzymes with synthetic biology and machine learning, competing at the 2027 Grand Jamboree in Paris.",
+
+	/**
+	 * Contact addresses. Point each audience at a different inbox later if you like;
+	 * for now they all go to the directors' inbox.
+	 */
+	contacts: {
+		general: "directors@ucigem.com",
+		students: "directors@ucigem.com",
+		faculty: "directors@ucigem.com",
+		sponsors: "directors@ucigem.com",
+	},
+
+	/** Social profiles. `url: null` renders as "coming soon". */
+	socials: [
+		{ label: "Instagram", url: null as string | null },
+		{ label: "LinkedIn", url: null as string | null },
+	],
+
+	/**
+	 * Recruitment. `applicationUrl: null` means the form isn't live yet:
+	 * Apply buttons then point people to the interest list instead.
+	 */
+	recruitment: {
+		applicationUrl: null as string | null,
+		/** Shown as written, so phrase it how you'd say it. */
+		applicationsOpen: "now",
+		applicationDeadline: "January 15, 2027",
+		/** Info session; `null` hides it. */
+		infoSession: null as null | { when: string; where: string },
+		/**
+		 * The public "N students have signed up" line only appears once the
+		 * interest list reaches this many people.
+		 */
+		showInterestCountAt: 25,
+		/** Must match REQUIRE_UCI_EMAIL in wrangler.json. */
+		requireUciEmail: true,
+	},
+
+	/** Sponsor packet PDF (put the file in /public and set e.g. "/sponsor-packet.pdf"). */
+	sponsorPacketUrl: null as string | null,
+
+	/**
+	 * Brand. When Marketing ships a logo, drop it in /public and set `logoSrc`
+	 * (e.g. "/logo.svg"). Colors live in src/react-app/styles/tokens.css.
+	 */
+	brand: {
+		logoSrc: null as string | null,
+		logoAlt: "UC Irvine iGEM",
+	},
+} as const;
+
+export const mailto = (address: string, subject?: string) =>
+	`mailto:${address}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;

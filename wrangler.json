@@ -10,6 +10,20 @@
 	"upload_source_maps": true,
 	"assets": {
 		"directory": "./dist/client",
-		"not_found_handling": "single-page-application"
-	}
+		"not_found_handling": "single-page-application",
+		"run_worker_first": ["/api/*", "/c/*"]
+	},
+	"vars": {
+		"REQUIRE_UCI_EMAIL": "true",
+		"ACCESS_TEAM_DOMAIN": "ucigem.cloudflareaccess.com",
+		"ACCESS_AUD": "a3dd9fb09b113e745667aa550ad12e7ded8428183e9a980f1d8e66b5cb7550d3"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "ucigem-interest",
+			"database_id": "99be1a04-f002-4a6f-9c9a-dec981d48ce6",
+			"migrations_dir": "migrations"
+		}
+	]
 }

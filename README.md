@@ -1,90 +1,100 @@
-# React + Vite + Hono + Cloudflare Workers
+# UC Irvine iGEM — recruitment site
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/vite-react-template)
+The public site for UC Irvine's founding iGEM team: recruiting undergrads, recruiting faculty mentors, and
+pitching sponsors. React + Vite on the front, a small Hono API on Cloudflare Workers, and the interest
+list stored in Cloudflare D1.
 
-This template provides a minimal setup for building a React application with TypeScript and Vite, designed to run on Cloudflare Workers. It features hot module replacement, ESLint integration, and the flexibility of Workers deployments.
+Live: https://ucigem.com
 
-![React + TypeScript + Vite + Cloudflare Workers](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/fc7b4b62-442b-4769-641b-ad4422d74300/public)
+## Editing content (no React knowledge needed)
 
-<!-- dash-content-start -->
+Everything on the site comes from a handful of data files. Change the text, save, and deploy.
 
-🚀 Supercharge your web development with this powerful stack:
+| What you want to change | File |
+| --- | --- |
+| Contact emails, socials, application link, deadline, info session, logo | `src/react-app/config/site.ts` |
+| Division descriptions, seats, hours, application questions | `src/react-app/content/divisions.ts` |
+| Founders, Co-Presidents, Division Leads, faculty advisors | `src/react-app/content/people.ts` |
+| Timeline, application steps, FAQ | `src/react-app/content/season.ts` |
+| Budget, sponsor tiers, in-kind asks, sponsor logos, faculty asks, safety plan | `src/react-app/content/support.ts` |
+| Brand colors and fonts | `src/react-app/styles/tokens.css` (fonts load in `index.html`) |
 
-- [**React**](https://react.dev/) - A modern UI library for building interactive interfaces
-- [**Vite**](https://vite.dev/) - Lightning-fast build tooling and development server
-- [**Hono**](https://hono.dev/) - Ultralight, modern backend framework
-- [**Cloudflare Workers**](https://developers.cloudflare.com/workers/) - Edge computing platform for global deployment
+Common tasks:
 
-### ✨ Key Features
+- **Application form goes live:** set `recruitment.applicationUrl` in `site.ts`. Every "Join the interest
+  list" button in the header and division pages switches to "Apply by …".
+- **Add a co-founder:** copy the commented example in `people.ts` into `founders`, and put a square photo
+  in `public/people/`. The layout adapts to 1, 2 or 3 founders.
+- **Fill a leadership seat after interviews:** set `person` on the seat (Co-Presidents) or in
+  `divisionLeads` (by division slug).
+- **Add a sponsor:** add to `sponsors` in `support.ts`; put the logo in `public/sponsors/`.
+- **New team email:** change the four addresses in `site.contacts`.
+- **Show the "N students signed up" line sooner or later:** change `recruitment.showInterestCountAt`.
 
-- 🔥 Hot Module Replacement (HMR) for rapid development
-- 📦 TypeScript support out of the box
-- 🛠️ ESLint configuration included
-- ⚡ Zero-config deployment to Cloudflare's global network
-- 🎯 API routes with Hono's elegant routing
-- 🔄 Full-stack development setup
-- 🔎 Built-in Observability to monitor your Worker
+`npm run build` type-checks everything, so a typo in a content file fails loudly instead of breaking the page.
 
-Get started in minutes with local development or deploy directly via the Cloudflare dashboard. Perfect for building modern, performant web applications at the edge.
+## The interest list
 
-<!-- dash-content-end -->
+Sign-ups are stored in the D1 database `ucigem-interest` (one row per email; signing up again updates the
+row). By default only `@uci.edu` addresses are accepted — turn that off with `REQUIRE_UCI_EMAIL` in
+`wrangler.json` **and** `requireUciEmail` in `site.ts`.
 
-## Getting Started
+Download everything as a spreadsheet:
 
-To start a new project with this template, run:
-
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/vite-react-template
+```
+https://ucigem.com/api/admin/interest.csv?token=YOUR_ADMIN_TOKEN
 ```
 
-A live deployment of this template is available at:
-[https://react-vite-template.templates.workers.dev](https://react-vite-template.templates.workers.dev)
+Set or rotate the token with `npx wrangler secret put ADMIN_TOKEN`. You can also browse the table in the
+Cloudflare dashboard under Storage & Databases → D1.
 
-## Development
+## Director dashboard and campaigns
 
-Install dependencies:
+`ucigem.com/admin` (behind Google sign-in; see [Docs/director-login-setup.md](Docs/director-login-setup.md)):
+
+- **Campaigns:** create a QR code / short link (`ucigem.com/c/<code>`) for each presentation, flyer or post,
+  then compare visitors and sign-ups. Short links redirect to a standard UTM link.
+- **Interest list:** everyone who signed up, with the campaign that brought them in, plus a CSV download.
+
+How it counts:
+
+- **Visitors:** unique browsers that arrived through the campaign's link (a first-party cookie, `ucv`).
+- **Signed up:** those visitors who joined the interest list within 30 days.
+- **Likely visitors:** people who typed ucigem.com within 60 minutes of the campaign's start time.
+- Bots and link scanners are logged in `clicks` but excluded from the numbers. Nothing in `clicks` or
+  `visits` is ever deleted, even when a campaign is.
+
+Channels and attribution windows live in `src/shared/campaigns.ts`. Fullstory and visit logging are switched
+in `src/react-app/config/analytics.ts`; neither runs on `/admin`.
+
+## Develop
 
 ```bash
 npm install
+npx wrangler d1 migrations apply ucigem-interest --local   # first time only
+npm run dev                                                # http://localhost:5173
 ```
 
-Start the development server with:
+## Deploy
 
 ```bash
-npm run dev
-```
-
-Your application will be available at [http://localhost:5173](http://localhost:5173).
-
-## Production
-
-Build your project for production:
-
-```bash
-npm run build
-```
-
-Preview your build locally:
-
-```bash
-npm run preview
-```
-
-Deploy your project to Cloudflare Workers:
-
-```bash
+npx wrangler login                                          # first time only
+npx wrangler d1 migrations apply ucigem-interest --remote   # only when migrations/ changes
 npm run build && npm run deploy
 ```
 
-Monitor your workers:
+## Structure
 
-```bash
-npx wrangler tail
+```
+src/react-app/
+  config/site.ts         site-wide settings
+  content/               all copy, as typed data
+  components/            Plasmid map, interest form, layout, shared UI
+  pages/                 one file per page
+  router.tsx             tiny History-API router (no dependency)
+  index.css              all styles; tokens in styles/tokens.css
+src/worker/index.ts      API: POST /api/interest, GET /api/interest/count, GET /api/admin/interest.csv
+migrations/              D1 schema
 ```
 
-## Additional Resources
-
-- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-- [Vite Documentation](https://vitejs.dev/guide/)
-- [React Documentation](https://reactjs.org/)
-- [Hono Documentation](https://hono.dev/)
+This site is separate from the iGEM competition wiki, which must be built on iGEM's own hosting.

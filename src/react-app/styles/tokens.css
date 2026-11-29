@@ -1,0 +1,38 @@
+/*
+ * BRAND TOKENS — swap these when Marketing ships the brand guide.
+ * Division colors live with each division in src/react-app/content/divisions.ts.
+ */
+:root {
+	/* Engineering-pad paper and its grid */
+	--paper: #edf1ea;
+	--paper-raised: #f7f9f5;
+	--grid: #dbe3d6;
+	--rule: #c3cfbf;
+
+	/* Ink: blue-black body text, muted for secondary */
+	--ink: #1c2833;
+	--ink-soft: #4a5866;
+
+	/* UC Irvine blue as the ballpoint pen, gold as the highlighter */
+	--pen: #0064a4;
+	--pen-dark: #004b7c;
+	--gold: #ffd200;
+	--highlight: #ffe766;
+
+	/* Type */
+	--font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+	--font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+	--font-hand: "Caveat", "Segoe Print", cursive;
+
+	/* Scale (approx. 1.25 ratio) */
+	--step--1: 0.875rem;
+	--step-0: 1.0625rem;
+	--step-1: 1.3rem;
+	--step-2: 1.65rem;
+	--step-3: clamp(1.9rem, 1.5rem + 1.6vw, 2.5rem);
+	--step-4: clamp(2.4rem, 1.6rem + 3.4vw, 4.1rem);
+
+	--measure: 68ch;
+	--gutter: clamp(1rem, 4vw, 2.5rem);
+	--radius: 4px;
+}
