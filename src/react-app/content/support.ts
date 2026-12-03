@@ -8,7 +8,7 @@ export type BudgetLine = { item: string; amount: number; note: string };
 export const budget: BudgetLine[] = [
 	{
 		item: "iGEM team fees",
-		amount: 10000,
+		amount: 9000,
 		note: "Registration and finalization, about €7,700–8,700 at 2026 rates. Missing the second payment withdraws the team.",
 	},
 	{
@@ -23,18 +23,13 @@ export const budget: BudgetLine[] = [
 	},
 	{
 		item: "DNA synthesis",
-		amount: 2000,
+		amount: 1000,
 		note: "Beyond the free gene fragments offered to iGEM teams.",
 	},
 	{
-		item: "Outreach and education",
-		amount: 1500,
-		note: "Workshops, school visits, printing.",
-	},
-	{
-		item: "Software and computing",
-		amount: 500,
-		note: "Most tools are free for iGEM teams; this covers the rest.",
+		item: "Team operations",
+		amount: 1000,
+		note: "Poster printing, outreach events, safety materials and other day-to-day costs.",
 	},
 ];
 
