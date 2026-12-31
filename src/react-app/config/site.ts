@@ -43,6 +43,8 @@ export const site = {
 		/** Shown as written, so phrase it how you'd say it. */
 		applicationsOpen: "now",
 		applicationDeadline: "January 15, 2027",
+		/** Exact cutoff, shown on the Join page next to the date. */
+		applicationDeadlineTime: "11:59 p.m. PST",
 		/** Info session; `null` hides it. */
 		infoSession: null as null | { when: string; where: string },
 		/**

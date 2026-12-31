@@ -13,7 +13,11 @@ export default function Join() {
 		<>
 			<PageHead title="Join the founding team">
 				<p>
-					Applications are open and due <strong>{r.applicationDeadline}</strong>. The application takes about 15 to
+					Applications are open and due{" "}
+					<strong>
+						{r.applicationDeadline} at {r.applicationDeadlineTime}
+					</strong>
+					. The application takes about 15 to
 					20 minutes. Every major is welcome, and no lab experience is needed.
 				</p>
 				<div className="join-cta">

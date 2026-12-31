@@ -45,7 +45,7 @@ export const timeline: Phase[] = [
 ];
 
 export const applySteps = [
-	{ title: "Apply", body: `By ${r.applicationDeadline}. See the questions below.` },
+	{ title: "Apply", body: `By ${r.applicationDeadline} at ${r.applicationDeadlineTime}. See the questions below.` },
 	{ title: "Interview", body: "15 to 20 minutes, late January." },
 	{ title: "Offer", body: "Within a week of interviews." },
 ];
