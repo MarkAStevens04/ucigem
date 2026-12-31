@@ -14,7 +14,7 @@ export function Logo() {
 				<path d="M8.2 23.8 A11 11 0 0 1 5 16" fill="none" stroke="var(--pen)" strokeWidth="5" />
 			</svg>
 			<span className="logo__text">
-				UC Irvine <b>iGEM</b>
+				<b>iGEM</b> @ UCI
 			</span>
 		</span>
 	);

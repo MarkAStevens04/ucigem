@@ -1,10 +1,10 @@
-# UC Irvine iGEM: Organizational Structure
+# iGEM @ UCI: Organizational Structure
 
 Nov 24, 2026 · @Mark Stevens
 
 ## Purpose and how to use this document
 
-UC Irvine iGEM launches with six divisions, a Founder and two undergraduate Co-Presidents, aiming at its first Grand Jamboree in fall 2027. This document defines what each division does, how it supports the rest of the team, and who we want in it.
+iGEM @ UCI launches with six divisions, a Founder and two undergraduate Co-Presidents, aiming at its first Grand Jamboree in fall 2027. This document defines what each division does, how it supports the rest of the team, and who we want in it.
 
 It has two readers:
 
@@ -51,7 +51,7 @@ Useful offers seen in recent seasons: IDT gave registered 2026 teams up to 40 kb
 
 ## Team at a glance
 
-&#91;embedded content: UC Irvine iGEM structure · 6 divisions in 3 groups\]
+&#91;embedded content: iGEM @ UCI structure · 6 divisions in 3 groups\]
 
 The six divisions fall into three groups that mirror Washington iGEM's research, society and information split. Wet Lab is the largest at about six people; the target team size is about 17 to 20, a little above iGEM's recommended 8 to 15 students.
 
@@ -200,7 +200,7 @@ Venture keeps the team funded this year and lays the groundwork to turn the proj
 
 ## Marketing
 
-Marketing builds the UC Irvine iGEM brand from nothing, which makes it one of the most important divisions in year one. Nobody on campus knows the team exists yet. Students, faculty and sponsors will judge us first by how we look and sound, and Marketing makes that consistent everywhere.
+Marketing builds the iGEM @ UCI brand from nothing, which makes it one of the most important divisions in year one. Nobody on campus knows the team exists yet. Students, faculty and sponsors will judge us first by how we look and sound, and Marketing makes that consistent everywhere.
 
 **What it does**
 
@@ -325,7 +325,7 @@ One application form with a shared core and a short add-on per division. Applica
 
 **Leadership questions**
 
-- What would you want UC Irvine iGEM to look like in three years, and what would you do this year to get there?
+- What would you want iGEM @ UCI to look like in three years, and what would you do this year to get there?
 - Describe a time you led peers who didn't have to listen to you. What worked and what didn't?
 - What would you hand off, and what would you keep doing yourself, if you were running a 20-person team?
 

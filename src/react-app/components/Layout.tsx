@@ -64,7 +64,7 @@ export function Layout({ children }: { children: ReactNode }) {
 						<h2>Get in touch</h2>
 						<ul>
 							<li>
-								Students: <a href={mailto(site.contacts.students, "UC Irvine iGEM question")}>{site.contacts.students}</a>
+								Students: <a href={mailto(site.contacts.students, "iGEM @ UCI question")}>{site.contacts.students}</a>
 							</li>
 							<li>
 								<Link to="/faculty">Faculty and mentors</Link>
@@ -95,7 +95,7 @@ export function Layout({ children }: { children: ReactNode }) {
 					</div>
 				</div>
 				<p className="wrap site-footer__legal">
-					UC Irvine iGEM is a student team and is not an official publication of the University of California, Irvine or
+					iGEM @ UCI is a student team and is not an official publication of the University of California, Irvine or
 					the iGEM Foundation. This site uses cookies. <Link to="/privacy">Privacy</Link>.
 				</p>
 			</footer>

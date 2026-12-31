@@ -18,7 +18,7 @@ function Seat({ title, owns, person, color }: { title: string; owns: string; per
 }
 
 export default function Team() {
-	usePageMeta(`Team | ${site.name}`, "The founders, leadership structure and advisors of UC Irvine iGEM.");
+	usePageMeta(`Team | ${site.name}`, "The founders, leadership structure and advisors of iGEM @ UCI.");
 
 	return (
 		<>

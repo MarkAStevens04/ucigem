@@ -4,7 +4,7 @@ import { usePageMeta } from "../router";
 
 /** Plain-language privacy note. Keep it in sync with config/analytics.ts. */
 export default function Privacy() {
-	usePageMeta(`Privacy | ${site.name}`, "What UC Irvine iGEM collects on this site and why.");
+	usePageMeta(`Privacy | ${site.name}`, "What iGEM @ UCI collects on this site and why.");
 	return (
 		<>
 			<PageHead title="Privacy">

@@ -1,4 +1,4 @@
-# UC Irvine iGEM — recruitment site
+# iGEM @ UCI — recruitment site
 
 The public site for UC Irvine's founding iGEM team: recruiting undergrads, recruiting faculty mentors, and
 pitching sponsors. React + Vite on the front, a small Hono API on Cloudflare Workers, and the interest

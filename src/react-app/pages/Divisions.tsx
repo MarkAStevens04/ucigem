@@ -8,7 +8,7 @@ import { Link, usePageMeta } from "../router";
 import NotFound from "./NotFound";
 
 export function DivisionsIndex() {
-	usePageMeta(`Divisions | ${site.name}`, "The six divisions of UC Irvine iGEM and who each one is looking for.");
+	usePageMeta(`Divisions | ${site.name}`, "The six divisions of iGEM @ UCI and who each one is looking for.");
 	return (
 		<>
 			<PageHead title="Six divisions, one project">

@@ -8,7 +8,7 @@ export default function Sponsors() {
 		`Sponsors | ${site.name}`,
 		"Sponsor UC Irvine's first iGEM team: budget, sponsorship tiers and in-kind support.",
 	);
-	const contact = mailto(site.contacts.sponsors, "Sponsoring UC Irvine iGEM");
+	const contact = mailto(site.contacts.sponsors, "Sponsoring iGEM @ UCI");
 	const max = Math.max(...budget.map((b) => b.amount));
 
 	return (
