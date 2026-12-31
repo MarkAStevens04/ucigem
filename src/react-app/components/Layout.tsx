@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { mailto, site } from "../config/site";
 import { Link, usePath } from "../router";
 import { UpdatesForm } from "./InterestForm";
+import { useReveal } from "./motion";
 import { ApplyButton, Logo } from "./ui";
 
 const nav = [
@@ -19,6 +20,7 @@ export function Layout({ children }: { children: ReactNode }) {
 	// The menu stays open only on the page where it was opened, so navigating closes it.
 	const [openOn, setOpenOn] = useState<string | null>(null);
 	const open = openOn === path;
+	useReveal(path);
 
 	return (
 		<>
