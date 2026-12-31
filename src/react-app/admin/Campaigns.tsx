@@ -233,7 +233,7 @@ function Detail({ code, onChange }: { code: string; onChange: () => void }) {
 						</div>
 					</dl>
 				</div>
-				<QrCode value={short} filename={`ucigem-qr-${slugify(c.name) || c.code}`} />
+				<QrCode value={short} filename={`igematuci-qr-${slugify(c.name) || c.code}`} />
 			</div>
 
 			<div className="stats">
@@ -258,7 +258,7 @@ function Detail({ code, onChange }: { code: string; onChange: () => void }) {
 						<Stat
 							n={likely.visitors}
 							label="Likely visitors"
-							hint={`Typed ucigem.com within ${likely.window_minutes} min of the start`}
+							hint={`Typed igematuci.com within ${likely.window_minutes} min of the start`}
 							soft
 						/>
 						<Stat
@@ -270,7 +270,7 @@ function Detail({ code, onChange }: { code: string; onChange: () => void }) {
 					</>
 				) : (
 					<p className="stats__note">
-						Add a start time (Edit) to count people who typed ucigem.com right after instead of scanning.
+						Add a start time (Edit) to count people who typed igematuci.com right after instead of scanning.
 					</p>
 				)}
 			</div>
@@ -536,7 +536,7 @@ function NewCampaign({ existing, onCreated }: { existing: CampaignSummary[]; onC
 			<label>
 				<span>Starts at (optional)</span>
 				<input name="starts_at" type="datetime-local" value={starts} onChange={(e) => setStarts(e.target.value)} />
-				<small>Lets us count people who typed ucigem.com in the hour after.</small>
+				<small>Lets us count people who typed igematuci.com in the hour after.</small>
 			</label>
 			<label>
 				<span>Umbrella campaign</span>

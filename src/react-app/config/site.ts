@@ -10,7 +10,7 @@ export const site = {
 	shortName: "iGEM at UCI",
 	season: 2027,
 	/** Public address. Campaign short links and QR codes use this. */
-	url: "https://ucigem.com",
+	url: "https://igematuci.com",
 	/** One sentence used in page descriptions and link previews. */
 	description:
 		"UC Irvine's first iGEM team: undergraduates engineering enzymes with synthetic biology and machine learning, competing at the 2027 Grand Jamboree in Paris.",
@@ -20,10 +20,10 @@ export const site = {
 	 * for now they all go to the directors' inbox.
 	 */
 	contacts: {
-		general: "directors@ucigem.com",
-		students: "directors@ucigem.com",
-		faculty: "directors@ucigem.com",
-		sponsors: "directors@ucigem.com",
+		general: "directors@igematuci.com",
+		students: "directors@igematuci.com",
+		faculty: "directors@igematuci.com",
+		sponsors: "directors@igematuci.com",
 	},
 
 	/** Social profiles. `url: null` renders as "coming soon". */

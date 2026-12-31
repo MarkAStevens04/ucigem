@@ -413,7 +413,7 @@ admin.get("/interest.csv", async (c) => {
 	const csv = [cols.join(","), ...rows.map((r) => cols.map((k) => esc(r[k])).join(","))].join("\n");
 	return c.body(csv, 200, {
 		"Content-Type": "text/csv; charset=utf-8",
-		"Content-Disposition": `attachment; filename="ucigem-interest-${new Date().toISOString().slice(0, 10)}.csv"`,
+		"Content-Disposition": `attachment; filename="igematuci-interest-${new Date().toISOString().slice(0, 10)}.csv"`,
 		"Cache-Control": "no-store",
 	});
 });

@@ -28,7 +28,7 @@ export const founders: Person[] = [
 		affiliation: "Master's student, UC Irvine",
 		bio: "Mark started iGEM at UCI so that undergraduates here get the same chance as students at Berkeley, Davis and Santa Cruz: a full year of real, student-led synthetic biology research. He leads project direction, faculty and sponsor relationships, and recruiting, and will train the team's first undergraduate Co-Presidents.",
 		photo: null,
-		email: "directors@ucigem.com",
+		email: "directors@igematuci.com",
 	},
 	// {
 	// 	name: "Full Name",

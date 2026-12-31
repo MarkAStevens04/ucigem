@@ -4,7 +4,8 @@ The public site for UC Irvine's founding iGEM team: recruiting undergrads, recru
 pitching sponsors. React + Vite on the front, a small Hono API on Cloudflare Workers, and the interest
 list stored in Cloudflare D1.
 
-Live: https://ucigem.com
+Live: https://igematuci.com. The old domain, ucigem.com (and www.), permanently redirects every path to the same
+path on igematuci.com, so old links and printed QR codes keep working (see the top of `src/worker/index.ts`).
 
 ## Editing content (no React knowledge needed)
 
@@ -47,7 +48,7 @@ up again updates the row). The public "N UCI students" count only counts `@uci.e
 Download everything as a spreadsheet:
 
 ```
-https://ucigem.com/api/admin/interest.csv?token=YOUR_ADMIN_TOKEN
+https://igematuci.com/api/admin/interest.csv?token=YOUR_ADMIN_TOKEN
 ```
 
 Set or rotate the token with `npx wrangler secret put ADMIN_TOKEN`. You can also browse the table in the
@@ -55,9 +56,9 @@ Cloudflare dashboard under Storage & Databases → D1.
 
 ## Director dashboard and campaigns
 
-`ucigem.com/admin` (behind Google sign-in; see [Docs/director-login-setup.md](Docs/director-login-setup.md)):
+`igematuci.com/admin` (behind Google sign-in; see [Docs/director-login-setup.md](Docs/director-login-setup.md)):
 
-- **Campaigns:** create a QR code / short link (`ucigem.com/c/<code>`) for each presentation, flyer or post,
+- **Campaigns:** create a QR code / short link (`igematuci.com/c/<code>`) for each presentation, flyer or post,
   then compare visitors and sign-ups. Short links redirect to a standard UTM link.
 - **Interest list:** everyone who signed up, with the campaign that brought them in, plus a CSV download.
 
@@ -65,7 +66,7 @@ How it counts:
 
 - **Visitors:** unique browsers that arrived through the campaign's link (a first-party cookie, `ucv`).
 - **Signed up:** those visitors who joined the interest list within 30 days.
-- **Likely visitors:** people who typed ucigem.com within 60 minutes of the campaign's start time.
+- **Likely visitors:** people who typed igematuci.com within 60 minutes of the campaign's start time.
 - Bots and link scanners are logged in `clicks` but excluded from the numbers. Nothing in `clicks` or
   `visits` is ever deleted, even when a campaign is.
 

@@ -6,7 +6,7 @@
  *   utm_medium   the kind of channel     one of MEDIUMS below (kept fixed so data stays comparable)
  *   utm_campaign the umbrella push       e.g. "winter-2027-recruiting"
  *   utm_content  which version           e.g. "john-2027-01-08" (presenter + date)
- *   utm_id       our campaign code       the short code in ucigem.com/c/<code>
+ *   utm_id       our campaign code       the short code in igematuci.com/c/<code>
  */
 
 export const MEDIUMS = [

@@ -10,8 +10,9 @@
 	"upload_source_maps": true,
 	"assets": {
 		"directory": "./dist/client",
+		"binding": "ASSETS",
 		"not_found_handling": "single-page-application",
-		"run_worker_first": ["/api/*", "/c/*"]
+		"run_worker_first": true
 	},
 	"vars": {
 		"REQUIRE_UCI_EMAIL": "true",

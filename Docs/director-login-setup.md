@@ -1,6 +1,6 @@
 # Director login setup (Cloudflare Access)
 
-The director dashboard (`ucigem.com/admin`) is protected by **Cloudflare Access**, Cloudflare's free login wall.
+The director dashboard (`igematuci.com/admin`) is protected by **Cloudflare Access**, Cloudflare's free login wall.
 Only email addresses you allow can get in. Our code never handles passwords.
 
 Until this is set up, `/admin` shows "Director login isn't set up yet" and no data is reachable.
@@ -35,8 +35,8 @@ labeled **Access controls > Applications**.)
 
 - **Name:** UCI iGEM Directors
 - **Destinations (add both):**
-  - Domain `ucigem.com`, path `admin`
-  - Domain `ucigem.com`, path `api/admin`
+  - Domain `igematuci.com`, path `admin`
+  - Domain `igematuci.com`, path `api/admin`
 - **Login methods:** Google (and/or One-time PIN)
 - **Policy:** name it "Directors", action **Allow**, rule **Include > Emails**: `markstevenscollege@gmail.com`
 
@@ -52,7 +52,7 @@ Save the application.
    ```
 3. Deploy: `npm run build && npm run deploy`.
 
-Visit `ucigem.com/admin`. You should see the Google sign-in, then the dashboard.
+Visit `igematuci.com/admin`. You should see the Google sign-in, then the dashboard.
 
 ## Adding or removing directors
 

@@ -5,6 +5,8 @@ import { handleShortLink, handleVisit, visitor } from "./tracking";
 
 type Bindings = AuthEnv & {
 	DB: D1Database;
+	/** The built site (dist/client); see "assets" in wrangler.json. */
+	ASSETS: Fetcher;
 	/** Secret for the CSV export. Set with: npx wrangler secret put ADMIN_TOKEN */
 	ADMIN_TOKEN?: string;
 	/** "true" to only accept @uci.edu addresses (see wrangler.json vars). */
@@ -12,6 +14,22 @@ type Bindings = AuthEnv & {
 };
 
 const app = new Hono<{ Bindings: Bindings }>();
+
+/** The site's one real address. Every other hostname below permanently redirects here. */
+const CANONICAL_HOST = "igematuci.com";
+/** Old and alternate hostnames: ucigem.com (the domain before the move) and the www forms. */
+const REDIRECT_HOSTS = new Set(["ucigem.com", "www.ucigem.com", "www.igematuci.com"]);
+
+// Send old-domain visits (including printed QR codes at ucigem.com/c/<code>) to the same path and query on
+// igematuci.com. 308 keeps the method and body, so a stray POST to the old domain still works.
+app.use("*", async (c, next) => {
+	const url = new URL(c.req.url);
+	if (!REDIRECT_HOSTS.has(url.hostname.toLowerCase())) return next();
+	url.protocol = "https:";
+	url.hostname = CANONICAL_HOST;
+	url.port = "";
+	return c.redirect(url.toString(), c.req.method === "GET" || c.req.method === "HEAD" ? 301 : 308);
+});
 
 const DIVISIONS = new Set(["wet-lab", "dry-lab", "human-practices", "venture", "marketing", "web-development", "unsure"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -105,5 +123,8 @@ app.route("/api/admin", admin);
 app.all("/api/*", (c) => c.json({ error: "Not found" }, 404));
 // A bare /c or a malformed short link: send people to the homepage.
 app.all("/c/*", (c) => c.redirect("/", 302));
+
+// Everything else is the static site (with the single-page-app fallback from wrangler.json).
+app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
 
 export default app;
