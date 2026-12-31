@@ -12,12 +12,12 @@ Every written question is designed to show at least one of the traits we're scre
 | --- | --- |
 | Thrives when instructions aren't fully clear | C1 Week one (deliberately loose), C2 No instructions (past experience) |
 | Looks for solutions, not problems | C1, C2, division question |
-| Thinks outside the box | C1, C3 Rabbit hole, division question |
-| Enthusiasm | C3, plus the care taken across the whole form |
+| Thinks outside the box | C1, division question |
+| Enthusiasm | C1, plus the care taken across the whole form |
 | Division fit | Page 5 division question |
 | Realistic commitment | Page 3 availability fields |
 
-Left out on purpose: GPA, a required resume, and a "Why iGEM?" essay. That essay mostly gets polished boilerplate; C1 shows motivation better, and interviews can ask it directly.
+Left out on purpose: GPA and a "Why iGEM?" essay. That essay mostly gets polished boilerplate; C1 shows motivation better, and interviews can ask it directly.
 
 ## Building it in Tally
 
@@ -43,7 +43,7 @@ Six pages, one conditional section, and every field required unless marked optio
 | 3 | Year | Multiple choice: 1st, 2nd, 3rd, 4th, 5th+ |  |
 | 4 | Major(s) | Short answer |  |
 | 5 | Expected graduation | Dropdown: Spring 2027 through Spring 2030 | Shows who can return in 2028. Anyone finishing Spring 2027 leaves mid-season, so bring that up at the interview. |
-| 6 | Resume or LinkedIn (optional) | Link or file upload | Context only; not scored |
+| 6 | Resume | File upload | Context for reviewers and interviewers |
 
 ## Page 2: Division and leadership
 
@@ -99,15 +99,6 @@ Everyone answers all three, which takes about 10 minutes. Reviewers see the note
 
 - **Strong:** a specific situation; what they tried first; what failed; how they adjusted; how it turned out
 - **Weak:** blames the missing instructions; someone else solved it; stays general
-
-### C3 · Rabbit hole (field 17, up to 75 words)
-
-> What's something you've gone down a rabbit hole on recently? Anything counts.
-
-**What it's getting at:** real curiosity and enthusiasm, which are the hardest traits to fake. It also makes an easy interview opener.
-
-- **Strong:** specific, full of energy, shows they dig into things on their own
-- Score the depth and energy, not the topic. A deep dive on sourdough beats a vague line about CRISPR.
 
 ## Page 5: Division question
 
@@ -184,8 +175,8 @@ Two reviewers score each application from 1 to 4 on five criteria. Availability 
 | Acts when things are unclear | C1, C2 | Scopes the problem, acts, adjusts | Waits for direction | High |
 | Solutions over problems | C1, C2, division question | Every obstacle comes with a next step | Obstacles end the story | High |
 | Division fit | Division question | Meets the division's must-haves in the org doc, or has a clear path there | No connection to the work | High |
-| Creative thinking | C1, C3, division question | An idea we hadn't thought of that still works | Generic or copied | Medium |
-| Enthusiasm | C3, care across the form | Specific, full of energy, went deep | Boilerplate | Medium |
+| Creative thinking | C1, division question | An idea we hadn't thought of that still works | Generic or copied | Medium |
+| Enthusiasm | C1, care across the form | Specific, full of energy, went deep | Boilerplate | Medium |
 | Availability | Fields 10–13, 20 | (Flag only) | Unavailable all summer, or a plan that doesn't add up | Flag for the interview |
 
 **Process**

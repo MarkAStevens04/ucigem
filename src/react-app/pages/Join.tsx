@@ -62,7 +62,7 @@ export default function Join() {
 			<section className="section wrap" id="questions">
 				<div className="section__head">
 					<h2>Application questions</h2>
-					<p>About 15 to 20 minutes. No GPA, no required résumé, no lab experience needed.</p>
+					<p>About 15 to 20 minutes. Include your résumé. No GPA or lab experience needed.</p>
 				</div>
 				<div className="split split--even">
 					<div className="prose">
@@ -95,7 +95,10 @@ export default function Join() {
 									<dt>
 										<Link to={`/divisions/${d.slug}`}>{d.name}</Link>
 									</dt>
-									<dd>{d.applicationQuestion}</dd>
+									<dd>
+										{d.applicationQuestion}
+										{d.applicationLimit && <span className="muted"> ({d.applicationLimit})</span>}
+									</dd>
 								</div>
 							))}
 						</dl>

@@ -125,8 +125,11 @@ export function DivisionPage({ slug }: { slug: string }) {
 				<aside className="division__aside">
 					<div className="card-note">
 						<h2>Your application question</h2>
-						<p className="division__question">{d.applicationQuestion}</p>
-						<p className="muted">Everyone also answers three short core questions.</p>
+						<p className="division__question">
+							{d.applicationQuestion}
+							{d.applicationLimit && <span className="muted"> ({d.applicationLimit})</span>}
+						</p>
+						<p className="muted">Everyone also answers two short core questions.</p>
 						<ApplyButton />
 					</div>
 					<div className="card-note">

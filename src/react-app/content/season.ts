@@ -65,11 +65,6 @@ export const coreQuestions = [
 		prompt:
 			"Tell us about a time you had to figure something out without clear instructions or anyone to ask. What did you do? Any part of life counts.",
 	},
-	{
-		title: "Rabbit hole",
-		limit: "75 words",
-		prompt: "What's something you've gone down a rabbit hole on recently? Anything counts.",
-	},
 ];
 
 export const lookingFor = [

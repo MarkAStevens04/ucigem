@@ -39,6 +39,8 @@ export type Division = {
 	hours: string;
 	needsBiology: boolean;
 	applicationQuestion: string;
+	/** Word limit shown next to the question, e.g. "150 words". */
+	applicationLimit?: string;
 };
 
 export const divisions: Division[] = [
@@ -85,6 +87,7 @@ export const divisions: Division[] = [
 		needsBiology: true,
 		applicationQuestion:
 			"You run a PCR and the gel shows no band where you expected one. What would you check, and in what order? No lab experience yet? Tell us how you'd figure it out.",
+		applicationLimit: "150 words",
 	},
 	{
 		// Drafted from the founder's direction (ML for protein & enzyme engineering).
@@ -132,6 +135,7 @@ export const divisions: Division[] = [
 		needsBiology: false,
 		applicationQuestion:
 			"We've designed 500 enzyme variants and can afford to test 20 in the lab. How would you choose which 20? (Optional: link a computational project.)",
+		applicationLimit: "150 words",
 	},
 	{
 		slug: "human-practices",
@@ -175,6 +179,7 @@ export const divisions: Division[] = [
 		needsBiology: false,
 		applicationQuestion:
 			"Pick a technology in the news. Who might it help or harm, who would you interview first, and what would you ask them?",
+		applicationLimit: "150 words",
 	},
 	{
 		slug: "venture",
@@ -219,6 +224,7 @@ export const divisions: Division[] = [
 		needsBiology: false,
 		applicationQuestion:
 			"Our project isn't chosen yet. Write the subject line and first three sentences of an email asking a biotech company to sponsor us.",
+		applicationLimit: "100 words",
 	},
 	{
 		slug: "marketing",
@@ -260,6 +266,7 @@ export const divisions: Division[] = [
 		needsBiology: false,
 		applicationQuestion:
 			"Share 1 to 3 examples of your work. It can be anything you've designed: Instagram posts, flyers, course presentations, even outreach messages. Don't have anything? Try making a logo for the iGEM team (Canva and Figma are free). Then pitch our first Instagram post announcing the team.",
+		applicationLimit: "75 words for the pitch",
 	},
 	{
 		slug: "web-development",
@@ -303,6 +310,7 @@ export const divisions: Division[] = [
 		needsBiology: false,
 		applicationQuestion:
 			"Link a site or repo you built (or describe something you'd like to build). What was the hardest part, and how did you get past it?",
+		applicationLimit: "100 words",
 	},
 ];
 
