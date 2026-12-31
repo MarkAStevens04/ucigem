@@ -57,7 +57,7 @@ Six pages, one conditional section, and every field required unless marked optio
 **Division descriptions for field 7:**
 
 - **Wet Lab:** build and test our designs at the bench
-- **Dry Lab:** modeling, protein design and data
+- **Dry Lab:** modeling, machine learning and data
 - **Human Practices:** talk with the people our project affects, and make it responsible
 - **Venture:** fundraising, finances and the path to a startup
 - **Marketing:** our brand, content and recruiting
@@ -114,12 +114,12 @@ Each applicant sees one block, matched to their first choice (field 7). Each que
 
 ### Dry Lab (field 18b, up to 150 words, plus an optional link)
 
-> We've designed 500 enzyme variants and can afford to test 20 in the lab. How would you choose which 20? (Optional: link a computational project you've worked on.)
+> There are 500 possible promoter combinations for our sensor, and we can afford to test 20 in the lab. How would you choose which 20? (Optional: link a computational project you've worked on.)
 
 - **Shows:** judgment under limited resources; works for CS, math or physics majors with no biology
-- **Strong:** weighs top predictions against variety and how much the model can be trusted; includes the original enzyme as a baseline; checks with Wet Lab on what's feasible; plans to learn from the results for the next round
+- **Strong:** weighs top predictions against variety and how much the model can be trusted; spreads picks across the range of promoter strengths so the model can interpolate, and includes a reference combination as a baseline; checks with Wet Lab on what's feasible; plans to learn from the results for the next round
 - **Weak:** one rule with no reason behind it
-- This assumes the enzyme-engineering project. Swap it if the project changes.
+- This assumes the inverse-design sensor project (promoters across the MAPK cascade). Swap it if the project changes.
 
 ### Human Practices (field 18c, up to 150 words)
 

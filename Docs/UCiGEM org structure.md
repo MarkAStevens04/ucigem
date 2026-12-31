@@ -13,7 +13,7 @@ It has two readers:
 
 The structure borrows from established teams, mainly iGEM Toronto, Waterloo, Washington, Cornell and Duke. It is scaled down for a founding year: fewer people per division, a heavier emphasis on brand and fundraising, and leadership decided at interviews.
 
-**Still open:** faculty Primary PI, lab space, final team size, and the 2027 project. The current lean is enzyme engineering, which shapes the Wet Lab and Dry Lab sections.
+**Still open:** faculty Primary PI, lab space and final team size. The 2027 project is inverse metabolic design, starting with an FFA2R sensor in yeast whose promoters across the MAPK cascade are chosen by a model; this shapes the Wet Lab and Dry Lab sections.
 
 ## iGEM in brief
 
@@ -95,7 +95,7 @@ Wet Lab builds the project at the bench: it turns designs into DNA, gets cells t
 **What it does**
 
 - Designs and assembles genetic constructs (PCR, Gibson or Golden Gate assembly, transformation, sequence verification)
-- Expresses and purifies proteins, then runs activity assays to characterize them (for an enzyme project: kinetics, stability, yield)
+- Builds sensor strains in yeast, then measures how each one responds across concentrations and conditions such as glucose, temperature and pH
 - Writes and troubleshoots protocols, and keeps every experiment in a shared electronic notebook such as Benchling
 - Documents new or improved parts in the iGEM Registry so they count toward medals and prizes
 - Through the Safety Officer: runs biosafety training, drafts the iGEM Safety Form, and keeps the lab's rules

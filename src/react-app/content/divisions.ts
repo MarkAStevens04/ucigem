@@ -56,7 +56,7 @@ export const divisions: Division[] = [
 			"Wet Lab builds the project at the bench: it turns designs into DNA, gets cells to express them, and measures whether they work. Without its data there is no Silver medal, because Silver needs at least one documented Design, Build, Test, Learn cycle.",
 		whatItDoes: [
 			"Designs and assembles genetic constructs: PCR, Gibson or Golden Gate assembly, transformation, sequence verification",
-			"Expresses and purifies proteins, then runs activity assays to characterize them (for an enzyme project: kinetics, stability, yield)",
+			"Builds sensor strains in yeast, then measures how each one responds across concentrations and conditions such as glucose, temperature and pH",
 			"Writes and troubleshoots protocols, and keeps every experiment in a shared electronic notebook such as Benchling",
 			"Documents new or improved parts in the iGEM Registry so they count toward medals and prizes",
 			"Through the Safety Officer: runs biosafety training, drafts the iGEM Safety Form and keeps the lab's rules",
@@ -65,7 +65,7 @@ export const divisions: Division[] = [
 			"Secure bench space with our faculty PI, run a training bootcamp in spring, then use the summer for one or two full test cycles on Dry Lab's top designs. A small, well-documented result beats a large, half-finished one.",
 		supports: [
 			"Gives Dry Lab measured data to fit and improve its models, and tells it which designs failed and why",
-			"Gives Human Practices and Venture realistic numbers (yield, cost, timelines) for interviews and the business case",
+			"Gives Human Practices and Venture realistic numbers (cost, timelines, sensor performance) for interviews and the business case",
 			"Gives Web Development and Marketing figures, photos and plain-language results",
 		],
 		prizes: ["Measurement", "New Basic, Composite or Improved Part", "Part Collection", "Safety and Security"],
@@ -90,7 +90,7 @@ export const divisions: Division[] = [
 		applicationLimit: "150 words",
 	},
 	{
-		// Drafted from the founder's direction (ML for protein & enzyme engineering).
+		// Drafted from the founder's direction (models that pick promoters for a target sensor response).
 		// Finalize scope with the Dry Lab Lead and faculty PI.
 		slug: "dry-lab",
 		name: "Dry Lab",
@@ -98,18 +98,18 @@ export const divisions: Division[] = [
 		group: "research",
 		color: "#7FAE45",
 		seats: 3,
-		tagline: "Use machine learning to decide which enzymes are worth building.",
+		tagline: "Teach a model to pick the genetic parts for any sensor we ask for.",
 		mission:
-			"Dry Lab designs on the computer before Wet Lab builds at the bench. For an enzyme engineering project, that means using protein language models and structure prediction to propose and rank variants, then modeling how the best ones should behave, so the lab spends its summer testing the most promising designs first.",
+			"Dry Lab designs on the computer before Wet Lab builds at the bench. For our project, that means modeling how promoter choices across the MAPK cascade shape a sensor's response, choosing which combinations are worth testing, and training a model that predicts the best promoters for sensitivities we've never built, so the lab spends its summer on the experiments that teach us the most.",
 		whatItDoes: [
-			"Predicts protein structures (AlphaFold, ESMFold) and inspects active sites in PyMOL or ChimeraX",
-			"Uses protein language models and machine learning to propose and rank enzyme variants for activity or stability",
-			"Builds kinetic and expression models that predict yield and guide experiment design",
+			"Builds mechanistic models of the receptor and the MAPK signaling cascade (differential equations)",
+			"Uses machine learning to predict a sensor's response from its promoter combination and growth conditions",
+			"Chooses which promoter combinations to test so each build teaches the model as much as possible",
 			"Fits models to Wet Lab's measured data and uses them to pick the next round of designs",
 			"Writes clean, documented code that can become a reusable software tool for future teams",
 		],
 		yearOneFocus:
-			"Agree on one well-defined design question with Wet Lab in spring, have a ranking pipeline running by early summer, and close at least one loop where measured data changes the next round of designs.",
+			"Agree on one well-defined design question with Wet Lab in spring, have a prediction pipeline running by early summer, and close at least one loop where measured data changes the next round of designs.",
 		supports: [
 			"Gives Wet Lab ranked designs and predictions before each build cycle",
 			"Gives Venture and Human Practices model-based estimates of cost, scale and performance",
@@ -124,8 +124,8 @@ export const divisions: Division[] = [
 		],
 		niceToHave: [
 			"Machine learning coursework or projects (PyTorch, scikit-learn)",
-			"Bioinformatics, structural biology or biochemistry",
-			"Differential equations or enzyme kinetics",
+			"Bioinformatics, systems biology or biochemistry",
+			"Differential equations or cell signaling",
 			"Git",
 		],
 		notRequired: "Wet-lab experience. A CS, math, physics or data science student who wants to learn biology is a great fit.",
@@ -134,7 +134,7 @@ export const divisions: Division[] = [
 		hours: "3–5 hrs/week",
 		needsBiology: false,
 		applicationQuestion:
-			"We've designed 500 enzyme variants and can afford to test 20 in the lab. How would you choose which 20? (Optional: link a computational project.)",
+			"There are 500 possible promoter combinations for our sensor, and we can afford to test 20 in the lab. How would you choose which 20? (Optional: link a computational project.)",
 		applicationLimit: "150 words",
 	},
 	{

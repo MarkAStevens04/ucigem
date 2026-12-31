@@ -18,8 +18,8 @@ export default function Home() {
 					<p className="hero__season">Founding season, {site.season}</p>
 					<h1 className="hero__title">UC Irvine's first iGEM team starts here.</h1>
 					<p className="hero__lede">
-						We're recruiting about {totalSeats} undergraduates to engineer an enzyme with synthetic biology and
-						machine learning, and take it to the Grand Jamboree in Paris in fall {site.season}. Applications are
+						We're recruiting about {totalSeats} undergraduates to design living sensors with synthetic biology and
+						machine learning, and take them to the Grand Jamboree in Paris in fall {site.season}. Applications are
 						due <strong>{r.applicationDeadline}</strong>.
 					</p>
 					<div className="hero__actions">
@@ -44,7 +44,7 @@ export default function Home() {
 					<div className="entry__header" role="list" aria-label="Season at a glance">
 						<div role="listitem">
 							<span>Project</span>
-							<b>Enzyme engineering (likely direction)</b>
+							<b>Inverse design of a yeast sensor</b>
 						</div>
 						<div role="listitem">
 							<span>Team</span>
@@ -79,8 +79,8 @@ export default function Home() {
 					</div>
 					<div className="entry__aside">
 						<Note>
-							Our likely project: machine learning proposes better enzymes, the lab builds and measures them,
-							and the data trains the next round.
+							Our project: say how sensitive a sensor should be, and our model picks the genetic parts to
+							build it. The lab tests its picks, and the data trains the next round.
 						</Note>
 					</div>
 					</div>
@@ -126,8 +126,8 @@ export default function Home() {
 					<article>
 						<h2>For faculty</h2>
 						<p>
-							We're looking for a Primary PI and a few mentors in enzyme engineering, protein machine learning,
-							bioethics and entrepreneurship. Students run operations and raise the budget; we need your
+							We're looking for a Primary PI and a few mentors in yeast synthetic biology, cell signaling,
+							machine learning, bioethics and entrepreneurship. Students run operations and raise the budget; we need your
 							guidance, your sign-off on safety, and help finding bench space.
 						</p>
 						<Link className="btn btn--ghost" to="/faculty">

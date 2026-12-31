@@ -13,7 +13,7 @@ export const site = {
 	url: "https://igematuci.com",
 	/** One sentence used in page descriptions and link previews. */
 	description:
-		"UC Irvine's first iGEM team: undergraduates engineering enzymes with synthetic biology and machine learning, competing at the 2027 Grand Jamboree in Paris.",
+		"UC Irvine's first iGEM team: undergraduates using synthetic biology and machine learning to design yeast sensors to order, competing at the 2027 Grand Jamboree in Paris.",
 
 	/**
 	 * Contact addresses. Point each audience at a different inbox later if you like;

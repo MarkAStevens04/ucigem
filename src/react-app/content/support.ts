@@ -69,7 +69,7 @@ export const inKind = [
 	{ item: "DNA synthesis", detail: "Gene fragments and oligos" },
 	{ item: "Reagents and enzymes", detail: "Polymerases, assembly kits, assay reagents" },
 	{ item: "Lab equipment", detail: "Loaned or donated plate readers, incubators, small equipment" },
-	{ item: "Software and compute", detail: "Design tools, cloud GPU credits for protein models" },
+	{ item: "Software and compute", detail: "Design tools, cloud compute credits for modeling" },
 	{ item: "Expertise", detail: "An hour with your scientists, regulatory or business people" },
 ];
 
@@ -88,7 +88,7 @@ export const facultyAsks = [
 	{
 		role: "Secondary PI or faculty advisor",
 		count: "1 to 3",
-		what: "Mentoring in one area: enzyme engineering, protein machine learning, bioethics or entrepreneurship. Review our designs before we build them.",
+		what: "Mentoring in one area: yeast synthetic biology, cell signaling, machine learning, bioethics or entrepreneurship. Review our designs before we build them.",
 		time: "About one to two hours a month.",
 	},
 	{

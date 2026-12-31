@@ -46,16 +46,17 @@ export default function About() {
 					</p>
 				</div>
 				<div className="prose">
-					<h2>Our likely direction: enzyme engineering</h2>
+					<h2>Our project: inverse design of a yeast sensor</h2>
 					<p>
-						Enzymes are the catalysts behind medicines, food, detergents, biofuels and plastic recycling. Making
-						them faster, tougher or cheaper is one of the most useful things synthetic biology can do, and machine
-						learning has made it far more tractable in the last few years.
+						Most genetic engineering runs forward: build a circuit, then measure what it does. We want to run it
+						backwards. You say how a sensor should behave, how sensitive it is and at what concentrations it
+						responds, and a model tells you which genetic parts to build it from.
 					</p>
 					<p>
-						Our plan: Dry Lab uses protein language models and structure prediction to rank enzyme variants, Wet
-						Lab builds and measures the best ones, and the results feed back into the next round. The exact
-						problem gets chosen with the team in spring.
+						We start narrow: one receptor, FFA2R, wired into yeast's MAPK signaling cascade. Wet Lab builds
+						versions with different promoter combinations and measures how each responds under different
+						conditions, and Dry Lab trains a model to predict the right promoters for sensitivities we never
+						tested. It's a first step toward a general platform for inverse metabolic design.
 					</p>
 				</div>
 			</section>

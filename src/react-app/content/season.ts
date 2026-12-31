@@ -29,7 +29,7 @@ export const timeline: Phase[] = [
 	{
 		when: "Spring quarter 2027",
 		title: "Training and project design",
-		body: "Lab and coding bootcamps, choosing the exact enzyme problem, first stakeholder interviews, and sponsor outreach.",
+		body: "Lab and coding bootcamps, choosing the promoters and test conditions, first stakeholder interviews, and sponsor outreach.",
 	},
 	{
 		when: "Summer 2027",
