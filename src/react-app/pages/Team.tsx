@@ -64,7 +64,7 @@ export default function Team() {
 					))}
 				</ul>
 				<p className="seats__cta">
-					Want one of these seats? Say so when you apply. <ApplyButton className="link-strong" />
+					Want one of these seats? Say so when you apply. <ApplyButton className="link-strong" from="team" />
 				</p>
 			</section>
 

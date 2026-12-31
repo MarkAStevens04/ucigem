@@ -1,8 +1,7 @@
-import { InterestCount, InterestForm } from "../components/InterestForm";
 import { Plasmid } from "../components/Plasmid";
 import { DivisionList } from "../components/DivisionList";
 import { Timeline } from "../components/Timeline";
-import { Note, usd } from "../components/ui";
+import { ApplyButton, Note, UpdatesLink, usd } from "../components/ui";
 import { site } from "../config/site";
 import { totalSeats } from "../content/divisions";
 import { budgetTotal } from "../content/support";
@@ -24,9 +23,7 @@ export default function Home() {
 						due <strong>{r.applicationDeadline}</strong>.
 					</p>
 					<div className="hero__actions">
-						<Link className="btn btn--primary" to="/join#interest">
-							Join the interest list
-						</Link>
+						<ApplyButton from="home-hero" />
 						<Link className="btn btn--ghost" to="/divisions">
 							See the six divisions
 						</Link>
@@ -107,22 +104,20 @@ export default function Home() {
 				<Timeline />
 			</section>
 
-			<section className="section section--signup" id="signup">
-				<div className="wrap signup">
+			<section className="section section--signup" id="apply">
+				<div className="wrap signup signup--apply">
 					<div className="signup__why">
-						<h2>Sign the interest list. It matters more than you'd think.</h2>
+						<h2>Applications are open.</h2>
 						<p>
-							A brand-new team has to prove that students want it. When we ask a professor to be our PI, or a
-							company to fund us, the first question is <em>how many students are in?</em> Every name on this
-							list is part of the answer.
+							Help build UC Irvine's first iGEM team. Applications close <em>{r.applicationDeadline}</em>, and
+							interviews follow in late January. It takes about 15 to 20 minutes, and every major is welcome.
 						</p>
-						<p>
-							It isn't a commitment. You'll get the application link, info-session dates and nothing else.
-						</p>
-						<InterestCount />
-						<Note>Takes about 30 seconds.</Note>
 					</div>
-					<InterestForm id="interest-home" />
+					<div className="signup__actions">
+						<ApplyButton from="home-band">Apply now</ApplyButton>
+						<Link to="/join">See the questions first</Link>
+						<UpdatesLink />
+					</div>
 				</div>
 			</section>
 

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { site } from "../config/site";
+import { applicationHref, trackApplyClick } from "../analytics";
 import type { Person } from "../content/people";
-import { Link } from "../router";
 
 /** The wordmark, or Marketing's logo once `site.brand.logoSrc` is set. */
 export function Logo() {
@@ -25,19 +25,43 @@ export function Note({ children, className = "" }: { children: ReactNode; classN
 	return <aside className={`note ${className}`}>{children}</aside>;
 }
 
-/** Apply button that falls back to the interest list until the form is live. */
-export function ApplyButton({ className = "btn btn--primary" }: { className?: string }) {
+/** Apply button: opens the application (with campaign tags), or the "stay up to date" form until it's live. */
+export function ApplyButton({
+	className = "btn btn--primary",
+	from = "site",
+	children,
+}: {
+	className?: string;
+	/** Where on the site the click came from, for analytics. */
+	from?: string;
+	children?: ReactNode;
+}) {
 	const url = site.recruitment.applicationUrl;
 	if (url)
 		return (
-			<a className={className} href={url} target="_blank" rel="noreferrer">
-				Apply by {site.recruitment.applicationDeadline.replace(/, \d{4}$/, "")}
+			<a
+				className={className}
+				href={applicationHref(url)}
+				target="_blank"
+				rel="noreferrer"
+				onClick={() => trackApplyClick(from)}
+			>
+				{children ?? `Apply by ${site.recruitment.applicationDeadline.replace(/, \d{4}$/, "")}`}
 			</a>
 		);
 	return (
-		<Link className={className} to="/join#interest">
-			Join the interest list
-		</Link>
+		<a className={className} href="#updates">
+			Get updates
+		</a>
+	);
+}
+
+/** Small "not ready yet?" link down to the footer sign-up. */
+export function UpdatesLink({ children = "Not ready to apply? Get updates" }: { children?: ReactNode }) {
+	return (
+		<a className="updates-link" href="#updates">
+			{children}
+		</a>
 	);
 }
 

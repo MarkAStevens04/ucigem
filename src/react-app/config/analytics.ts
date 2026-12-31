@@ -16,7 +16,7 @@ export const analytics = {
 		orgId: "o-25HQCS-na1",
 		/** Record sessions on localhost too (normally off so testing doesn't use the session quota). */
 		recordOnLocalhost: false,
-		/** After someone joins the interest list, label their Fullstory sessions with their email and name. */
+		/** After someone signs up for updates, label their Fullstory sessions with their email and name. */
 		identifyOnSignup: true,
 	},
 } as const;

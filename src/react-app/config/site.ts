@@ -34,10 +34,12 @@ export const site = {
 
 	/**
 	 * Recruitment. `applicationUrl: null` means the form isn't live yet:
-	 * Apply buttons then point people to the interest list instead.
+	 * Apply buttons then point people to the "stay up to date" form instead.
+	 * Apply links carry the visitor's campaign tags (utm_source etc.), so add
+	 * hidden fields with those names in Tally to see where applicants came from.
 	 */
 	recruitment: {
-		applicationUrl: null as string | null,
+		applicationUrl: "https://tally.so/r/yXJRR8" as string | null,
 		/** Shown as written, so phrase it how you'd say it. */
 		applicationsOpen: "now",
 		applicationDeadline: "January 15, 2027",
@@ -45,7 +47,7 @@ export const site = {
 		infoSession: null as null | { when: string; where: string },
 		/**
 		 * The public "N students have signed up" line only appears once the
-		 * interest list reaches this many people.
+		 * mailing list has this many @uci.edu sign-ups.
 		 */
 		showInterestCountAt: 25,
 		/** Must match REQUIRE_UCI_EMAIL in wrangler.json. */

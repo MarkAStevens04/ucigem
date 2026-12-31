@@ -40,17 +40,37 @@ app.post("/api/interest", async (c) => {
 	const lead = body.lead === true ? 1 : 0;
 	const referredBy = clean(body.referredBy, 80) || null;
 
+	// "updates" = the short "stay up to date" form in the site footer: name and email only, any address.
+	const updatesOnly = body.list === "updates";
+
 	if (!name) return c.json({ error: "Add your name." }, 400);
 	if (!EMAIL.test(email)) return c.json({ error: "That email address doesn't look right." }, 400);
-	if (c.env.REQUIRE_UCI_EMAIL === "true" && !email.endsWith("@uci.edu"))
-		return c.json({ error: "Use your @uci.edu email so we can count you as a UCI student." }, 400);
-	if (!year) return c.json({ error: "Choose your year." }, 400);
-	if (!major) return c.json({ error: "Add your major (any major is welcome)." }, 400);
+	if (!updatesOnly) {
+		if (c.env.REQUIRE_UCI_EMAIL === "true" && !email.endsWith("@uci.edu"))
+			return c.json({ error: "Use your @uci.edu email so we can count you as a UCI student." }, 400);
+		if (!year) return c.json({ error: "Choose your year." }, 400);
+		if (!major) return c.json({ error: "Add your major (any major is welcome)." }, 400);
+	}
 
 	// Ties the sign-up to the campaign links this browser came through (see tracking.ts).
 	const v = visitor(c.req.raw);
 
 	const existing = await c.env.DB.prepare("SELECT 1 FROM interest WHERE email = ?").bind(email).first();
+	if (updatesOnly) {
+		// Never wipe details someone gave earlier on the longer form.
+		await c.env.DB.prepare(
+			`INSERT INTO interest (email, name, visitor_id, referred_by) VALUES (?1, ?2, ?3, ?4)
+			 ON CONFLICT(email) DO UPDATE SET
+			   name = excluded.name,
+			   visitor_id = COALESCE(interest.visitor_id, excluded.visitor_id),
+			   referred_by = COALESCE(excluded.referred_by, interest.referred_by),
+			   updated_at = datetime('now')`,
+		)
+			.bind(email, name, v.id, referredBy)
+			.run();
+		if (v.setCookie) c.header("Set-Cookie", v.setCookie);
+		return c.json({ ok: true, updated: !!existing });
+	}
 	await c.env.DB.prepare(
 		`INSERT INTO interest (email, name, year, major, divisions, wants_lead, visitor_id, referred_by)
 		 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
@@ -68,9 +88,9 @@ app.post("/api/interest", async (c) => {
 	return c.json({ ok: true, updated: !!existing });
 });
 
-/** Public count, used for the "N UCI students have signed up" line. */
+/** Public count, used for the "N UCI students have signed up" line. Counts @uci.edu addresses only. */
 app.get("/api/interest/count", async (c) => {
-	const row = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM interest").first<{ n: number }>();
+	const row = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM interest WHERE email LIKE '%@uci.edu'").first<{ n: number }>();
 	c.header("Cache-Control", "public, max-age=120");
 	return c.json({ count: row?.n ?? 0 });
 });

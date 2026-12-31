@@ -130,7 +130,7 @@ export function DivisionPage({ slug }: { slug: string }) {
 							{d.applicationLimit && <span className="muted"> ({d.applicationLimit})</span>}
 						</p>
 						<p className="muted">Everyone also answers two short core questions.</p>
-						<ApplyButton />
+						<ApplyButton from="division" />
 					</div>
 					<div className="card-note">
 						<h2>iGEM prizes this division can lead</h2>

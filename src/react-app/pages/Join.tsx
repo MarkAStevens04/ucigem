@@ -1,6 +1,5 @@
-import { InterestCount, InterestForm } from "../components/InterestForm";
 import { Timeline } from "../components/Timeline";
-import { PageHead } from "../components/ui";
+import { ApplyButton, PageHead, UpdatesLink } from "../components/ui";
 import { mailto, site } from "../config/site";
 import { divisions } from "../content/divisions";
 import { applySteps, coreQuestions, faqs, lookingFor } from "../content/season";
@@ -14,26 +13,19 @@ export default function Join() {
 		<>
 			<PageHead title="Join the founding team">
 				<p>
-					Applications are due <strong>{r.applicationDeadline}</strong>. Start by signing the interest list: it
-					takes 30 seconds, gets you the application link, and helps us show faculty and sponsors that UCI
-					students want this team.
+					Applications are open and due <strong>{r.applicationDeadline}</strong>. The application takes about 15 to
+					20 minutes. Every major is welcome, and no lab experience is needed.
 				</p>
-			</PageHead>
-
-			<section className="section section--signup" id="interest-section">
-				<div className="wrap signup signup--centered">
-					<div className="signup__why">
-						<h2>Step one: the interest list</h2>
-						<InterestCount />
-						{r.infoSession && (
-							<p>
-								Info session: <strong>{r.infoSession.when}</strong>, {r.infoSession.where}.
-							</p>
-						)}
-					</div>
-					<InterestForm id="interest" />
+				<div className="join-cta">
+					<ApplyButton from="join-top">Apply now</ApplyButton>
+					<UpdatesLink />
 				</div>
-			</section>
+				{r.infoSession && (
+					<p>
+						Info session: <strong>{r.infoSession.when}</strong>, {r.infoSession.where}.
+					</p>
+				)}
+			</PageHead>
 
 			<section className="section wrap">
 				<div className="section__head">
@@ -50,13 +42,6 @@ export default function Join() {
 						</li>
 					))}
 				</ol>
-				{r.applicationUrl && (
-					<p>
-						<a className="btn btn--primary" href={r.applicationUrl} target="_blank" rel="noreferrer">
-							Open the application
-						</a>
-					</p>
-				)}
 			</section>
 
 			<section className="section wrap" id="questions">
@@ -94,16 +79,17 @@ export default function Join() {
 								<div key={d.slug} style={{ "--gene": d.color } as React.CSSProperties}>
 									<dt>
 										<Link to={`/divisions/${d.slug}`}>{d.name}</Link>
+										{d.applicationLimit && <span className="qlist__limit">{d.applicationLimit}</span>}
 									</dt>
-									<dd>
-										{d.applicationQuestion}
-										{d.applicationLimit && <span className="muted"> ({d.applicationLimit})</span>}
-									</dd>
+									<dd>{d.applicationQuestion}</dd>
 								</div>
 							))}
 						</dl>
 					</div>
 				</div>
+				<p className="join-cta">
+					<ApplyButton from="join-questions">Start the application</ApplyButton>
+				</p>
 			</section>
 
 			<section className="section wrap">

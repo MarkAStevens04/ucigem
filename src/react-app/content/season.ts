@@ -12,8 +12,8 @@ export type Phase = { when: string; title: string; body: string; gate?: string }
 export const timeline: Phase[] = [
 	{
 		when: `Now to ${r.applicationDeadline}`,
-		title: "Interest list and applications",
-		body: "Sign the interest list, then apply.",
+		title: "Applications open",
+		body: `Apply by ${r.applicationDeadline}. It takes about 15 to 20 minutes.`,
 	},
 	{
 		when: "Late January 2027",
@@ -45,8 +45,7 @@ export const timeline: Phase[] = [
 ];
 
 export const applySteps = [
-	{ title: "Join the interest list", body: "Get the application link first." },
-	{ title: "Apply", body: "See the application questions below." },
+	{ title: "Apply", body: `By ${r.applicationDeadline}. See the questions below.` },
 	{ title: "Interview", body: "15 to 20 minutes, late January." },
 	{ title: "Offer", body: "Within a week of interviews." },
 ];
@@ -112,11 +111,11 @@ export const faqs: Faq[] = [
 		a: "Membership is free. Venture raises money for iGEM's fees, lab supplies and travel to Paris, and our goal is that nobody is kept off the team by cost.",
 	},
 	{
-		q: "Why sign the interest list if I'm not sure yet?",
-		a: "It's not a commitment. Every name shows faculty and sponsors that UCI students want this team, which helps us get a lab and funding. You also get the application link first.",
+		q: "I'm not sure yet. Can I just stay in the loop?",
+		a: "Yes. Sign up for updates at the bottom of any page and we'll email you about info sessions and deadlines. Every UCI name on the list also helps show faculty and sponsors that students want this team.",
 	},
 	{
 		q: "I'm a grad student or postdoc. Can I join?",
-		a: "The competing team is undergraduates, but we'd love you as an advisor or mentor. See the page for faculty and mentors.",
+		a: "Yes, please! You'd join as a mentor: guiding the undergraduates, sharing what you know, and keeping meetings on track. Grad students and postdocs play a crucial role on the team. Fill out the same application, and choose \"Overgrad\" when it asks for your year.",
 	},
 ];

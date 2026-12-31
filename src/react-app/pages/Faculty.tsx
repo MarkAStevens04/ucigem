@@ -90,8 +90,7 @@ export default function Faculty() {
 					<p>Safety, lab work and anything that affects the PI's lab need the PI's sign-off.</p>
 					<h2>Student demand</h2>
 					<p>
-						We're collecting an interest list from UCI students ahead of applications, due{" "}
-						{site.recruitment.applicationDeadline}.
+						Applications from UCI students are open now and close {site.recruitment.applicationDeadline}.
 					</p>
 					<InterestCount />
 				</div>

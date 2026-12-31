@@ -25,7 +25,7 @@ export default function Project() {
 				</p>
 				<p>Join now and you help pick the project.</p>
 				<p>
-					<ApplyButton />
+					<ApplyButton from="project" />
 				</p>
 				</div>
 			</section>

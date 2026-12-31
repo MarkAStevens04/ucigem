@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { mailto, site } from "../config/site";
 import { Link, usePath } from "../router";
+import { UpdatesForm } from "./InterestForm";
 import { ApplyButton, Logo } from "./ui";
 
 const nav = [
@@ -47,12 +48,19 @@ export function Layout({ children }: { children: ReactNode }) {
 								</li>
 							))}
 						</ul>
-						<ApplyButton className="btn btn--primary btn--small" />
+						<ApplyButton className="btn btn--primary btn--small" from="header" />
 					</nav>
 				</div>
 			</header>
 			<main id="main">{children}</main>
 			<footer className="site-footer">
+				<div className="wrap site-footer__updates">
+					<div>
+						<h2>Stay up to date on iGEM @ UCI</h2>
+						<p>Application deadlines, info sessions and what the team is building.</p>
+					</div>
+					<UpdatesForm />
+				</div>
 				<div className="wrap site-footer__grid">
 					<div>
 						<Logo />

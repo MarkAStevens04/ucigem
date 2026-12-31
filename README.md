@@ -33,11 +33,16 @@ Common tasks:
 
 `npm run build` type-checks everything, so a typo in a content file fails loudly instead of breaking the page.
 
-## The interest list
+## Applications and the mailing list
 
-Sign-ups are stored in the D1 database `ucigem-interest` (one row per email; signing up again updates the
-row). By default only `@uci.edu` addresses are accepted — turn that off with `REQUIRE_UCI_EMAIL` in
-`wrangler.json` **and** `requireUciEmail` in `site.ts`.
+Applications go through Tally: the link is `recruitment.applicationUrl` in `site.ts`. Apply links carry the
+visitor's campaign tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_id`); add hidden
+fields with those names in Tally to see which campaign each applicant came from. Apply clicks are also
+logged as visits to `/apply`.
+
+The "Stay up to date" form in every page's footer takes a name and email (any address) and stores them in
+the D1 database `ucigem-interest`, the same table the old interest list used (one row per email; signing
+up again updates the row). The public "N UCI students" count only counts `@uci.edu` addresses.
 
 Download everything as a spreadsheet:
 

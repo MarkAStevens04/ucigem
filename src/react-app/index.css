@@ -335,6 +335,79 @@ img {
 .site-footer .muted {
 	color: #9fb0bf;
 }
+.site-footer__updates {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	gap: 1rem 2.5rem;
+	align-items: center;
+	padding-bottom: 2.25rem;
+	margin-bottom: 2.25rem;
+	border-bottom: 1px solid #3a4a58;
+}
+.site-footer__updates h2 {
+	font-size: var(--step-1);
+	margin: 0 0 0.3rem;
+}
+.site-footer__updates p {
+	margin: 0;
+	font-size: var(--step--1);
+}
+.updates {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+	gap: 0.6rem;
+	align-items: stretch;
+}
+.updates input:not([tabindex="-1"]) {
+	font: inherit;
+	min-width: 0;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid #5b6b79;
+	border-radius: var(--radius);
+	background: #263544;
+	color: #fff;
+}
+.updates input::placeholder {
+	color: #9fb0bf;
+}
+.updates input:focus {
+	outline: 2px solid var(--gold);
+	outline-offset: 1px;
+}
+.updates .btn {
+	box-shadow: 2px 2px 0 var(--gold);
+}
+.updates__fine,
+.updates__error {
+	grid-column: 1 / -1;
+	font-size: 0.8rem;
+	color: #9fb0bf;
+}
+.updates__fine {
+	margin: 0;
+}
+.updates__error {
+	margin: 0;
+	color: #ffb4ab;
+}
+.updates__done {
+	margin: 0;
+	font-family: var(--font-display);
+	color: var(--gold);
+}
+@media (max-width: 860px) {
+	.site-footer__updates {
+		grid-template-columns: 1fr;
+	}
+}
+@media (max-width: 520px) {
+	.updates {
+		grid-template-columns: 1fr;
+	}
+}
+.updates-link {
+	font-size: var(--step--1);
+}
 .site-footer__grid {
 	display: grid;
 	grid-template-columns: 1.4fr 1fr 0.8fr;
@@ -1360,6 +1433,18 @@ img {
 .qlist dt {
 	font-family: var(--font-display);
 	font-weight: 650;
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.75rem;
+	padding-right: 0.75rem;
+}
+.qlist__limit {
+	font-family: var(--font-body, inherit);
+	font-weight: 400;
+	font-size: 0.85rem;
+	color: var(--ink-soft, #5a6570);
+	white-space: nowrap;
 }
 .qlist dd {
 	margin: 0.2rem 0.75rem 0 0;
@@ -1739,4 +1824,26 @@ img {
 }
 .signup--centered .interest {
 	text-align: left;
+}
+
+/* Apply calls to action */
+.join-cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+	margin-top: 1.25rem;
+}
+.signup--apply {
+	align-items: center;
+}
+.signup__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+}
+.signup__actions a:not(.btn) {
+	color: #fff;
+	font-size: var(--step--1);
 }

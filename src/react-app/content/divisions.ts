@@ -266,7 +266,7 @@ export const divisions: Division[] = [
 		needsBiology: false,
 		applicationQuestion:
 			"Share 1 to 3 examples of your work. It can be anything you've designed: Instagram posts, flyers, course presentations, even outreach messages. Don't have anything? Try making a logo for the iGEM team (Canva and Figma are free). Then pitch our first Instagram post announcing the team.",
-		applicationLimit: "75 words for the pitch",
+		applicationLimit: "Pitch: 75 words",
 	},
 	{
 		slug: "web-development",
