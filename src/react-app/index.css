@@ -1846,6 +1846,67 @@ img {
 	transform: translate(2px, 2px);
 }
 
+/* Apply buttons: a slow sheen across the button and a soft gold pulse, to draw the eye */
+.btn--primary.btn--apply {
+	position: relative;
+	background-image: linear-gradient(
+		110deg,
+		var(--pen) 0%,
+		var(--pen) 38%,
+		#2a86cc 50%,
+		var(--pen) 62%,
+		var(--pen) 100%
+	);
+	background-size: 260% 100%;
+	background-position: 100% 0;
+	animation:
+		apply-sheen 3.6s ease-in-out infinite,
+		apply-pulse 2.4s ease-out infinite;
+}
+.btn--primary.btn--apply:hover {
+	background-image: none;
+	background-color: var(--pen-dark);
+	animation-play-state: paused;
+}
+@keyframes apply-sheen {
+	0% {
+		background-position: 100% 0;
+	}
+	55%,
+	100% {
+		background-position: 0% 0;
+	}
+}
+@keyframes apply-pulse {
+	0% {
+		box-shadow:
+			3px 3px 0 var(--ink),
+			0 0 0 0 rgb(255 210 0 / 0.65);
+	}
+	70%,
+	100% {
+		box-shadow:
+			3px 3px 0 var(--ink),
+			0 0 0 9px rgb(255 210 0 / 0);
+	}
+}
+.btn--primary.btn--small.btn--apply {
+	animation-name: apply-sheen, apply-pulse-small;
+}
+@keyframes apply-pulse-small {
+	0% {
+		box-shadow:
+			2px 2px 0 var(--ink),
+			0 0 0 0 rgb(255 210 0 / 0.65);
+	}
+	70%,
+	100% {
+		box-shadow:
+			2px 2px 0 var(--ink),
+			0 0 0 7px rgb(255 210 0 / 0);
+	}
+}
+
 /* Cards lift on hover */
 .person,
 .seat,

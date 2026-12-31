@@ -40,7 +40,7 @@ export function ApplyButton({
 	if (url)
 		return (
 			<a
-				className={className}
+				className={`${className} btn--apply`}
 				href={applicationHref(url)}
 				target="_blank"
 				rel="noreferrer"
