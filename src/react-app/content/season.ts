@@ -56,7 +56,7 @@ export const coreQuestions = [
 		title: "Week one",
 		limit: "150 words",
 		prompt:
-			"It's week one of iGEM @ UCI. There's no lab protocol, no logo, no sponsors and no playbook yet. What's one thing you'd make happen, and how?",
+			"It's week one of iGEM at UCI. There's no lab protocol, no logo, no sponsors and no playbook yet. What's one thing you'd make happen, and how?",
 	},
 	{
 		title: "No instructions",

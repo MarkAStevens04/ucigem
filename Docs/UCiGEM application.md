@@ -1,4 +1,4 @@
-# iGEM @ UCI 2027 Application (Tally Spec)
+# iGEM at UCI 2027 Application (Tally Spec)
 
 Nov 24, 2026 · @Mark Stevens
 
@@ -83,7 +83,7 @@ Everyone answers all three, which takes about 10 minutes. Reviewers see the note
 
 ### C1 · Week one (field 15, up to 150 words)
 
-> It's week one of iGEM @ UCI. There's no lab protocol, no logo, no sponsors and no playbook yet. What's one thing you'd make happen, and how?
+> It's week one of iGEM at UCI. There's no lab protocol, no logo, no sponsors and no playbook yet. What's one thing you'd make happen, and how?
 
 **What it's getting at:** initiative when a lot is unknown. The prompt is loose on purpose: they don't know their division, budget or rules, so how they scope the problem is the signal.
 
@@ -141,7 +141,7 @@ Each applicant sees one block, matched to their first choice (field 7). Each que
 
 > (e) Share 1 to 3 samples of your work: design, writing, video or social. (Link or upload)
 >
-> (f) iGEM @ UCI has no brand yet. Pitch our first Instagram post announcing the team. (Up to 75 words)
+> (f) iGEM at UCI has no brand yet. Pitch our first Instagram post announcing the team. (Up to 75 words)
 
 - **Shows:** craft, plus original ideas on a blank page
 - **Strong:** polished samples; a post idea that would stop a scroll and fits a science team
@@ -164,7 +164,7 @@ Each applicant sees one block, matched to their first choice (field 7). Each que
 
 **Thank-you page text:**
 
-> Thanks for applying to iGEM @ UCI! We'll review applications after the deadline and email interview invitations by \[date\]. Questions? Reach us at \[team email\].
+> Thanks for applying to iGEM at UCI! We'll review applications after the deadline and email interview invitations by \[date\]. Questions? Reach us at \[team email\].
 
 ## Scoring written applications
 
@@ -201,7 +201,7 @@ This is about 10 extra minutes at the end, only for applicants who said yes to f
 
 **Co-President candidates:**
 
-4. What should iGEM @ UCI look like in three years, and what would you do this year to get there?
+4. What should iGEM at UCI look like in three years, and what would you do this year to get there?
 5. You're running a 20-person team. What do you hand off, and what do you keep doing yourself?
 
 Score these on the org doc's Leadership row. Use the results to choose among its three leadership paths, and record who fits Director versus Co-President.

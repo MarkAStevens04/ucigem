@@ -58,7 +58,7 @@ export function Layout({ children }: { children: ReactNode }) {
 			<footer className="site-footer">
 				<div className="wrap site-footer__updates">
 					<div>
-						<h2>Stay up to date on iGEM @ UCI</h2>
+						<h2>Stay up to date on iGEM at UCI</h2>
 						<p>Application deadlines, info sessions and what the team is building.</p>
 					</div>
 					<UpdatesForm />
@@ -74,7 +74,7 @@ export function Layout({ children }: { children: ReactNode }) {
 						<h2>Get in touch</h2>
 						<ul>
 							<li>
-								Students: <a href={mailto(site.contacts.students, "iGEM @ UCI question")}>{site.contacts.students}</a>
+								Students: <a href={mailto(site.contacts.students, "iGEM at UCI question")}>{site.contacts.students}</a>
 							</li>
 							<li>
 								<Link to="/faculty">Faculty and mentors</Link>
@@ -105,7 +105,7 @@ export function Layout({ children }: { children: ReactNode }) {
 					</div>
 				</div>
 				<p className="wrap site-footer__legal">
-					iGEM @ UCI is a student team and is not an official publication of the University of California, Irvine or
+					iGEM at UCI is a student team and is not an official publication of the University of California, Irvine or
 					the iGEM Foundation. This site uses cookies. <Link to="/privacy">Privacy</Link>.
 				</p>
 			</footer>

@@ -7,7 +7,7 @@ import { Link, usePageMeta } from "../router";
  * When it's chosen, replace the copy below with the problem, the approach and results.
  */
 export default function Project() {
-	usePageMeta(`Project | ${site.name}`, "iGEM @ UCI's 2027 project: coming soon.");
+	usePageMeta(`Project | ${site.name}`, "iGEM at UCI's 2027 project: coming soon.");
 	return (
 		<>
 			<PageHead title="Our 2027 project">

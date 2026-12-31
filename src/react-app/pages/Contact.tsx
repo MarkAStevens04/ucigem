@@ -3,10 +3,10 @@ import { mailto, site } from "../config/site";
 import { Link, usePageMeta } from "../router";
 
 const rows = [
-	{ who: "Students", why: "Questions about joining, divisions or the application", email: site.contacts.students, subject: "Question about joining iGEM @ UCI", page: "/join" },
-	{ who: "Faculty and mentors", why: "Serving as PI, advisor or mentor", email: site.contacts.faculty, subject: "Mentoring iGEM @ UCI", page: "/faculty" },
-	{ who: "Sponsors and partners", why: "Funding, in-kind support and collaborations", email: site.contacts.sponsors, subject: "Sponsoring iGEM @ UCI", page: "/sponsors" },
-	{ who: "Everyone else", why: "Press, outreach events, other iGEM teams", email: site.contacts.general, subject: "Hello iGEM @ UCI", page: null },
+	{ who: "Students", why: "Questions about joining, divisions or the application", email: site.contacts.students, subject: "Question about joining iGEM at UCI", page: "/join" },
+	{ who: "Faculty and mentors", why: "Serving as PI, advisor or mentor", email: site.contacts.faculty, subject: "Mentoring iGEM at UCI", page: "/faculty" },
+	{ who: "Sponsors and partners", why: "Funding, in-kind support and collaborations", email: site.contacts.sponsors, subject: "Sponsoring iGEM at UCI", page: "/sponsors" },
+	{ who: "Everyone else", why: "Press, outreach events, other iGEM teams", email: site.contacts.general, subject: "Hello iGEM at UCI", page: null },
 ];
 
 export default function Contact() {

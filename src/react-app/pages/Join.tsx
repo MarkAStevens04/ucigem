@@ -6,7 +6,7 @@ import { applySteps, coreQuestions, faqs, lookingFor } from "../content/season";
 import { Link, usePageMeta } from "../router";
 
 export default function Join() {
-	usePageMeta(`Join | ${site.name}`, `Apply to iGEM @ UCI by ${site.recruitment.applicationDeadline}.`);
+	usePageMeta(`Join | ${site.name}`, `Apply to iGEM at UCI by ${site.recruitment.applicationDeadline}.`);
 	const r = site.recruitment;
 
 	return (
@@ -117,7 +117,7 @@ export default function Join() {
 				</div>
 				<p>
 					Something else? Email{" "}
-					<a href={mailto(site.contacts.students, "Question about joining iGEM @ UCI")}>{site.contacts.students}</a>.
+					<a href={mailto(site.contacts.students, "Question about joining iGEM at UCI")}>{site.contacts.students}</a>.
 				</p>
 			</section>
 		</>

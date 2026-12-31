@@ -233,9 +233,9 @@ export const divisions: Division[] = [
 		group: "information",
 		color: "#7457C2",
 		seats: 3,
-		tagline: "Build the iGEM @ UCI brand from nothing.",
+		tagline: "Build the iGEM at UCI brand from nothing.",
 		mission:
-			"Marketing builds the iGEM @ UCI brand from scratch, which makes it one of the most important divisions in year one. Nobody on campus knows the team exists yet. Students, faculty and sponsors will judge us first by how we look and sound, and Marketing makes that consistent everywhere.",
+			"Marketing builds the iGEM at UCI brand from scratch, which makes it one of the most important divisions in year one. Nobody on campus knows the team exists yet. Students, faculty and sponsors will judge us first by how we look and sound, and Marketing makes that consistent everywhere.",
 		whatItDoes: [
 			"Brand identity: logo, colors, type, photo style and a short voice guide",
 			"Recruitment campaigns: flyers, info-session promotion, tabling at campus events",

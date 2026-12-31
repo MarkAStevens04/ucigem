@@ -9,9 +9,9 @@ import { Link, usePageMeta } from "../router";
 export default function Faculty() {
 	usePageMeta(
 		`For faculty | ${site.name}`,
-		"What iGEM @ UCI asks of a faculty PI or mentor, and how the team is organized and kept safe.",
+		"What iGEM at UCI asks of a faculty PI or mentor, and how the team is organized and kept safe.",
 	);
-	const contact = mailto(site.contacts.faculty, "Mentoring iGEM @ UCI");
+	const contact = mailto(site.contacts.faculty, "Mentoring iGEM at UCI");
 
 	return (
 		<>

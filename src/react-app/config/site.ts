@@ -6,8 +6,8 @@
  */
 
 export const site = {
-	name: "iGEM @ UCI",
-	shortName: "iGEM @ UCI",
+	name: "iGEM at UCI",
+	shortName: "iGEM at UCI",
 	season: 2027,
 	/** Public address. Campaign short links and QR codes use this. */
 	url: "https://ucigem.com",
@@ -65,7 +65,7 @@ export const site = {
 	 */
 	brand: {
 		logoSrc: null as string | null,
-		logoAlt: "iGEM @ UCI",
+		logoAlt: "iGEM at UCI",
 	},
 } as const;
 
