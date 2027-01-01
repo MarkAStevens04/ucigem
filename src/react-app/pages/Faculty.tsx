@@ -23,7 +23,7 @@ export default function Faculty() {
 				</p>
 				<p>
 					<a className="btn btn--primary" href={contact}>
-						Email the founder
+						Email the founders
 					</a>
 				</p>
 			</PageHead>

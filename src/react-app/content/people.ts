@@ -27,8 +27,25 @@ export const founders: Person[] = [
 		// TODO: add program, e.g. "M.S. ____, UC Irvine"
 		affiliation: "Master's student, UC Irvine",
 		bio: "Mark started iGEM at UCI so that undergraduates here get the same chance as students at Berkeley, Davis and Santa Cruz: a full year of real, student-led synthetic biology research. He leads project direction, faculty and sponsor relationships, and recruiting, and will train the team's first undergraduate Co-Presidents.",
-		photo: null,
+		photo: "/people/mark-stevens.jpg",
 		email: "directors@igematuci.com",
+		linkedin: "https://www.linkedin.com/in/mark-stevens-697209256/",
+	},
+	{
+		name: "Brian Li",
+		role: "Co-Founder",
+		affiliation: "Master's student, UC Irvine",
+		bio: "Brian brings six years of pharmaceutical industry experience to iGEM at UCI, most recently at Kindeva Drug Delivery, where he ran stability studies and HPLC testing for early-stage drugs and analyzed the data in Python. He holds a BS in Biochemistry from UCLA and will mentor undergraduates as they plan, run and learn from their own experiments.",
+		photo: "/people/brian-li.jpg",
+		linkedin: "https://www.linkedin.com/in/brian-li-b18a36158/",
+	},
+	{
+		name: "Nicholas Chen",
+		role: "Co-Founder",
+		affiliation: "Master's student, UC Irvine",
+		bio: "Nicholas knows firsthand what student-led projects at UCI can do: as an undergraduate here, he led a UCI HackerFab team of materials, chemical and electrical engineers building a tube furnace to oxidize silicon. He holds a BS in Chemical Engineering from UCI, has analyzed data for colloid research, and will mentor undergraduates as they turn ideas into working projects.",
+		photo: null,
+		linkedin: "https://www.linkedin.com/in/nicholas-chen-b75137186/",
 	},
 	// {
 	// 	name: "Full Name",
